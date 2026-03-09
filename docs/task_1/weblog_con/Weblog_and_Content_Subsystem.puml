@@ -1,0 +1,1161 @@
+@startuml weblog_content_subsystem_optimized
+!define ENTITY class
+!define CONTROLLER class
+!define SERVICE class
+!define INTERFACE interface
+
+package "Factory & Initialization" as Factory {
+    SERVICE WebloggerFactory {
+        -{static}LOG: Log
+        -{static}webloggerProvider: WebloggerProvider
+        -WebloggerFactory(): void
+        +{static}isBootstrapped(): boolean
+        +{static}getWeblogger(): Weblogger
+        +{static}bootstrap(): void
+        +{static}bootstrap(WebloggerProvider): void
+    }
+}
+
+package "Core Business Layer" as Business {
+    
+    INTERFACE Weblogger {
+        +getWeblogManager(): WeblogManager
+        +getWeblogEntryManager(): WeblogEntryManager
+        +getUrlStrategy(): URLStrategy
+        +initialize(): void
+        +shutdown(): void
+        +flush(): void
+        +release(): void
+        +getVersion(): String
+        +getRevision(): String
+        +getBuildTime(): String
+        +getBuildUser(): String
+    }
+    
+    SERVICE WebloggerImpl {
+        -(abstract)
+        -{static}log: Log
+        -weblogManager: WeblogManager
+        -weblogEntryManager: WeblogEntryManager
+        -urlStrategy: URLStrategy
+        -version: String
+        -revision: String
+        -buildTime: String
+        -buildUser: String
+        +WebloggerImpl(WeblogManager, WeblogEntryManager, URLStrategy, ...): void
+        +getWeblogManager(): WeblogManager
+        +getWeblogEntryManager(): WeblogEntryManager
+        +getUrlStrategy(): URLStrategy
+        +initialize(): void
+        +shutdown(): void
+        +flush(): void
+        +release(): void
+        +getVersion(): String
+        +getRevision(): String
+        +getBuildTime(): String
+        +getBuildUser(): String
+    }
+    
+    INTERFACE WeblogManager {
+        +addWeblog(Weblog): void
+        +saveWeblog(Weblog): void
+        +removeWeblog(Weblog): void
+        +getWeblog(String): Weblog
+        +getWeblogByHandle(String): Weblog
+        +getWeblogByHandle(String, Boolean): Weblog
+        +getWeblogs(Boolean, Boolean, Date, Date, int, int): List<Weblog>
+        +getUserWeblogs(User, boolean): List<Weblog>
+        +getWeblogUsers(Weblog, boolean): List<User>
+        +getMostCommentedWeblogs(Date, Date, int, int): List<StatCount>
+        +getWeblogHandleLetterMap(): Map<String, Long>
+        +getWeblogsByLetter(char, int, int): List<Weblog>
+        +saveTemplate(WeblogTemplate): void
+        +removeTemplate(WeblogTemplate): void
+        +getTemplate(String): WeblogTemplate
+        +getTemplateByAction(Weblog, ComponentType): WeblogTemplate
+        +getTemplateByName(Weblog, String): WeblogTemplate
+        +getTemplateByLink(Weblog, String): WeblogTemplate
+        +saveTemplateRendition(CustomTemplateRendition): void
+        +getTemplates(Weblog): List<WeblogTemplate>
+        +getWeblogCount(): long
+        +release(): void
+    }
+    
+    INTERFACE WeblogEntryManager {
+        +saveWeblogEntry(WeblogEntry): void
+        +removeWeblogEntry(WeblogEntry): void
+        +getWeblogEntry(String): WeblogEntry
+        +getWeblogEntryByAnchor(Weblog, String): WeblogEntry
+        +getWeblogEntries(WeblogEntrySearchCriteria): List<WeblogEntry>
+        +getWeblogEntryObjectMap(WeblogEntrySearchCriteria): Map<Date, List<WeblogEntry>>
+        +getWeblogEntryStringMap(WeblogEntrySearchCriteria): Map<Date, String>
+        +getWeblogEntriesOrderedByComments(Weblog, Date, Date, int, int): List<StatCount>
+        +getNextEntry(WeblogEntry, String, String): WeblogEntry
+        +getPreviousEntry(WeblogEntry, String, String): WeblogEntry
+        +saveWeblogCategory(WeblogCategory): void
+        +removeWeblogCategory(WeblogCategory): void
+        +getWeblogCategory(String): WeblogCategory
+        +getWeblogCategoryByName(Weblog, String): WeblogCategory
+        +getWeblogCategories(Weblog): List<WeblogCategory>
+        +isWeblogCategoryInUse(WeblogCategory): boolean
+        +saveComment(WeblogEntryComment): void
+        +removeComment(WeblogEntryComment): void
+        +getComment(String): WeblogEntryComment
+        +getComments(CommentSearchCriteria): List<WeblogEntryComment>
+        +getCommentCount(Weblog, ApprovalStatus): long
+        +getPopularTags(Weblog, Date, int, int): List<TagStat>
+        +getTags(Weblog, String, String, int, int): List<TagStat>
+        +getEntryCount(Weblog): long
+        +getEntryCount(): long
+        +getCommentCount(): long
+        +release(): void
+    }
+}
+
+package "JPA Implementation Layer" as JPA {
+    
+    SERVICE JPAWeblogManagerImpl {
+        -{static}log: Log
+        -{static}STAT_COUNT_COUNT_REVERSE_COMPARATOR: Comparator<StatCount>
+        -roller: Weblogger
+        -strategy: JPAPersistenceStrategy
+        -weblogHandleToIdMap: Map<String, String>
+        +JPAWeblogManagerImpl(Weblogger, JPAPersistenceStrategy): void
+        +release(): void
+        +saveWeblog(Weblog): void
+        +removeWeblog(Weblog): void
+        +addWeblog(Weblog): void
+        +getWeblog(String): Weblog
+        +getWeblogByHandle(String): Weblog
+        +getWeblogByHandle(String, Boolean): Weblog
+        +getWeblogs(Boolean, Boolean, Date, Date, int, int): List<Weblog>
+        +getUserWeblogs(User, boolean): List<Weblog>
+        +getWeblogUsers(Weblog, boolean): List<User>
+        +getTemplate(String): WeblogTemplate
+        +getTemplateByLink(Weblog, String): WeblogTemplate
+        +getTemplateByAction(Weblog, ComponentType): WeblogTemplate
+        +getTemplateByName(Weblog, String): WeblogTemplate
+        +saveTemplate(WeblogTemplate): void
+        +saveTemplateRendition(CustomTemplateRendition): void
+        +removeTemplate(WeblogTemplate): void
+        +getTemplates(Weblog): List<WeblogTemplate>
+        +getMostCommentedWeblogs(Date, Date, int, int): List<StatCount>
+        +getWeblogHandleLetterMap(): Map<String, Long>
+        +getWeblogsByLetter(char, int, int): List<Weblog>
+        +getWeblogCount(): long
+        -removeWeblogContents(Weblog): void
+        -addWeblogContents(Weblog): void
+        -updateTagAggregates(List<TagStat>): void
+        -isAlphanumeric(String): boolean
+    }
+    
+    SERVICE JPAWeblogEntryManagerImpl {
+        -{static}log: Log
+        -roller: Weblogger
+        -strategy: JPAPersistenceStrategy
+        -entryAnchorToIdMap: Map<String, String>
+        -categoryMap: Map<String, WeblogCategory>
+        -categoryNamesMap: Map<String, String>
+        +JPAWeblogEntryManagerImpl(Weblogger, JPAPersistenceStrategy): void
+        +saveWeblogEntry(WeblogEntry): void
+        +removeWeblogEntry(WeblogEntry): void
+        +getWeblogEntry(String): WeblogEntry
+        +getWeblogEntryByAnchor(Weblog, String): WeblogEntry
+        +getWeblogEntries(WeblogEntrySearchCriteria): List<WeblogEntry>
+        +getWeblogEntryObjectMap(WeblogEntrySearchCriteria): Map<Date, List<WeblogEntry>>
+        +getWeblogEntryStringMap(WeblogEntrySearchCriteria): Map<Date, String>
+        +getWeblogEntriesOrderedByComments(Weblog, Date, Date, int, int): List<StatCount>
+        +getNextEntry(WeblogEntry, String, String): WeblogEntry
+        +getPreviousEntry(WeblogEntry, String, String): WeblogEntry
+        +saveWeblogCategory(WeblogCategory): void
+        +removeWeblogCategory(WeblogCategory): void
+        +getWeblogCategory(String): WeblogCategory
+        +getWeblogCategoryByName(Weblog, String): WeblogCategory
+        +getWeblogCategories(Weblog): List<WeblogCategory>
+        +isWeblogCategoryInUse(WeblogCategory): boolean
+        +saveComment(WeblogEntryComment): void
+        +removeComment(WeblogEntryComment): void
+        +getComment(String): WeblogEntryComment
+        +getComments(CommentSearchCriteria): List<WeblogEntryComment>
+        +getCommentCount(Weblog, ApprovalStatus): long
+        +getPopularTags(Weblog, Date, int, int): List<TagStat>
+        +getTags(Weblog, String, String, int, int): List<TagStat>
+        +getEntryCount(Weblog): long
+        +getEntryCount(): long
+        +getCommentCount(): long
+        +release(): void
+    }
+}
+
+package "Core Entity Model" as Entities {
+    
+    ENTITY Weblog {
+        -{static}serialVersionUID: long
+        -{static}MAX_ENTRIES: int
+        -{static}log: Log
+        -id: String
+        -handle: String
+        -name: String
+        -tagline: String
+        -enableBloggerApi: Boolean
+        -editorPage: String
+        -bannedwordslist: String
+        -allowComments: Boolean
+        -emailComments: Boolean
+        -emailAddress: String
+        -editorTheme: String
+        -locale: String
+        -timeZone: String
+        -defaultPlugins: String
+        -visible: Boolean
+        -active: Boolean
+        -dateCreated: Date
+        -defaultAllowComments: Boolean
+        -defaultCommentDays: int
+        -moderateComments: Boolean
+        -entryDisplayCount: int
+        -lastModified: Date
+        -enableMultiLang: boolean
+        -showAllLangs: boolean
+        -iconPath: String
+        -about: String
+        -creator: String
+        -analyticsCode: String
+        -bloggerCategory: WeblogCategory
+        -initializedPlugins: Map<String, WeblogEntryPlugin>
+        -weblogCategories: List<WeblogCategory>
+        -bookmarkFolders: List<WeblogBookmarkFolder>
+        -mediaFileDirectories: List<MediaFileDirectory>
+        +Weblog()
+        +Weblog(String, String, String, String, String, String, String, String)
+        +getId(): String
+        +setId(String): void
+        +getHandle(): String
+        +setHandle(String): void
+        +getName(): String
+        +setName(String): void
+        +getTagline(): String
+        +setTagline(String): void
+        +getCreator(): User
+        +getCreatorUserName(): String
+        +setCreatorUserName(String): void
+        +getEnableBloggerApi(): Boolean
+        +setEnableBloggerApi(Boolean): void
+        +getBloggerCategory(): WeblogCategory
+        +setBloggerCategory(WeblogCategory): void
+        +getEditorPage(): String
+        +setEditorPage(String): void
+        +getBannedwordslist(): String
+        +setBannedwordslist(String): void
+        +getAllowComments(): Boolean
+        +setAllowComments(Boolean): void
+        +getDefaultAllowComments(): Boolean
+        +setDefaultAllowComments(Boolean): void
+        +getDefaultCommentDays(): int
+        +setDefaultCommentDays(int): void
+        +getModerateComments(): Boolean
+        +setModerateComments(Boolean): void
+        +getEmailComments(): Boolean
+        +setEmailComments(Boolean): void
+        +getEmailAddress(): String
+        +setEmailAddress(String): void
+        +getEditorTheme(): String
+        +setEditorTheme(String): void
+        +getLocale(): String
+        +setLocale(String): void
+        +getTimeZone(): String
+        +setTimeZone(String): void
+        +getDateCreated(): Date
+        +setDateCreated(Date): void
+        +getLastModified(): Date
+        +setLastModified(Date): void
+        +getVisible(): Boolean
+        +setVisible(Boolean): void
+        +getActive(): Boolean
+        +setActive(Boolean): void
+        +getEntryDisplayCount(): int
+        +setEntryDisplayCount(int): void
+        +getDefaultPlugins(): String
+        +setDefaultPlugins(String): void
+        +getTheme(): WeblogTheme
+        +getWeblogCategories(): List<WeblogCategory>
+        +setWeblogCategories(List<WeblogCategory>): void
+        +getWeblogBookmarkFolders(): List<WeblogBookmarkFolder>
+        +setWeblogBookmarkFolders(List<WeblogBookmarkFolder>): void
+        +getMediaFileDirectories(): List<MediaFileDirectory>
+        +setMediaFileDirectories(List<MediaFileDirectory>): void
+    }
+    
+    ENTITY WeblogEntry {
+        -{static}serialVersionUID: long
+        -{static}TITLE_SEPARATOR: char
+        -{static}mLogger: Log
+        -id: String
+        -title: String
+        -link: String
+        -summary: String
+        -text: String
+        -contentType: String
+        -contentSrc: String
+        -anchor: String
+        -pubTime: Timestamp
+        -updateTime: Timestamp
+        -plugins: String
+        -allowComments: Boolean
+        -commentDays: Integer
+        -rightToLeft: Boolean
+        -pinnedToMain: Boolean
+        -status: PubStatus
+        -locale: String
+        -creatorUserName: String
+        -searchDescription: String
+        -refreshAggregates: Boolean
+        -website: Weblog
+        -category: WeblogCategory
+        -attSet: Set<WeblogEntryAttribute>
+        -tagSet: Set<WeblogEntryTag>
+        -removedTags: Set<WeblogEntryTag>
+        -addedTags: Set<WeblogEntryTag>
+        +WeblogEntry()
+        +WeblogEntry(String, WeblogCategory, Weblog, User, String, String, String, String, Timestamp, Timestamp, PubStatus)
+        +WeblogEntry(WeblogEntry)
+        +setData(WeblogEntry): void
+        +getId(): String
+        +setId(String): void
+        +getCategory(): WeblogCategory
+        +setCategory(WeblogCategory): void
+        +getCategories(): List<WeblogCategory>
+        +getWebsite(): Weblog
+        +setWebsite(Weblog): void
+        +getCreator(): User
+        +getCreatorUserName(): String
+        +setCreatorUserName(String): void
+        +getTitle(): String
+        +setTitle(String): void
+        +getSummary(): String
+        +setSummary(String): void
+        +getSearchDescription(): String
+        +setSearchDescription(String): void
+        +getText(): String
+        +setText(String): void
+        +getContentType(): String
+        +setContentType(String): void
+        +getContentSrc(): String
+        +setContentSrc(String): void
+        +getAnchor(): String
+        +setAnchor(String): void
+        +getEntryAttributes(): Set<WeblogEntryAttribute>
+        +setEntryAttributes(Set<WeblogEntryAttribute>): void
+        +findEntryAttribute(String): String
+        +putEntryAttribute(String, String): void
+        +getPubTime(): Timestamp
+        +setPubTime(Timestamp): void
+        +getUpdateTime(): Timestamp
+        +setUpdateTime(Timestamp): void
+        +getStatus(): PubStatus
+        +setStatus(PubStatus): void
+        +getLink(): String
+        +setLink(String): void
+        +getPlugins(): String
+        +setPlugins(String): void
+        +getAllowComments(): Boolean
+        +setAllowComments(Boolean): void
+        +getCommentDays(): Integer
+        +setCommentDays(Integer): void
+        +getRightToLeft(): Boolean
+        +setRightToLeft(Boolean): void
+        +getPinnedToMain(): Boolean
+        +setPinnedToMain(Boolean): void
+        +getLocale(): String
+        +setLocale(String): void
+        +getTags(): Set<WeblogEntryTag>
+        +setTags(Set<WeblogEntryTag>): void
+        +getAddedTags(): Set<WeblogEntryTag>
+        +setAddedTags(Set<WeblogEntryTag>): void
+        +getRemovedTags(): Set<WeblogEntryTag>
+        +setRemovedTags(Set<WeblogEntryTag>): void
+    }
+    
+    ENTITY WeblogEntryComment {
+        -{static}serialVersionUID: long
+        -id: String
+        -name: String
+        -email: String
+        -url: String
+        -content: String
+        -postTime: Timestamp
+        -status: ApprovalStatus
+        -notify: Boolean
+        -remoteHost: String
+        -referrer: String
+        -userAgent: String
+        -plugins: String
+        -contentType: String
+        -weblogEntry: WeblogEntry
+        +WeblogEntryComment()
+        +getId(): String
+        +setId(String): void
+        +getWeblogEntry(): WeblogEntry
+        +setWeblogEntry(WeblogEntry): void
+        +getName(): String
+        +setName(String): void
+        +getEmail(): String
+        +setEmail(String): void
+        +getUrl(): String
+        +setUrl(String): void
+        +getContent(): String
+        +setContent(String): void
+        +getPostTime(): Timestamp
+        +setPostTime(Timestamp): void
+        +getStatus(): ApprovalStatus
+        +setStatus(ApprovalStatus): void
+        +getNotify(): Boolean
+        +setNotify(Boolean): void
+        +getRemoteHost(): String
+        +setRemoteHost(String): void
+        +getReferrer(): String
+        +setReferrer(String): void
+        +getUserAgent(): String
+        +setUserAgent(String): void
+        +getPlugins(): String
+        +setPlugins(String): void
+        +getContentType(): String
+        +setContentType(String): void
+        +getSpam(): Boolean
+        +getPending(): Boolean
+        +getApproved(): Boolean
+        +getTimestamp(): String
+    }
+    ENTITY WeblogCategory {
+        -{static}serialVersionUID: long
+        -id: String
+        -name: String
+        -description: String
+        -image: String
+        -position: int
+        -weblog: Weblog
+        +WeblogCategory()
+        +WeblogCategory(Weblog, String, String, String)
+        +calculatePosition(): void
+        +getId(): String
+        +setId(String): void
+        +getName(): String
+        +setName(String): void
+        +getDescription(): String
+        +setDescription(String): void
+        +getImage(): String
+        +setImage(String): void
+        +getPosition(): int
+        +setPosition(int): void
+        +getWeblog(): Weblog
+        +setWeblog(Weblog): void
+        +retrieveWeblogEntries(boolean): List<WeblogEntry>
+        +isInUse(): boolean
+    }
+    
+    ENTITY WeblogTemplate {
+        -{static}serialVersionUID: long
+        -{static}requiredTemplates: Set<String>
+        -id: String
+        -action: ComponentType
+        -name: String
+        -description: String
+        -link: String
+        -lastModified: Date
+        -hidden: Boolean
+        -navbar: Boolean
+        -outputType: String
+        -weblog: Weblog
+        -renditions: Set<CustomTemplateRendition>
+        +WeblogTemplate()
+        +getId(): String
+        +setId(String): void
+        +getAction(): ComponentType
+        +setAction(ComponentType): void
+        +getName(): String
+        +setName(String): void
+        +getDescription(): String
+        +setDescription(String): void
+        +getLink(): String
+        +setLink(String): void
+        +getLastModified(): Date
+        +setLastModified(Date): void
+        +getHidden(): Boolean
+        +setHidden(Boolean): void
+        +getNavbar(): Boolean
+        +setNavbar(Boolean): void
+        +getOutputType(): String
+        +setOutputType(String): void
+        +getWeblog(): Weblog
+        +setWeblog(Weblog): void
+        +getRenditions(): Set<CustomTemplateRendition>
+        +setRenditions(Set<CustomTemplateRendition>): void
+        +isRequired(): boolean
+        +isCustom(): boolean
+    }
+    
+    
+    ENTITY WeblogEntryTag {
+        -id: String
+        -weblogEntry: WeblogEntry
+        -name: String
+        +getId(): String
+        +getWeblogEntry(): WeblogEntry
+        +getName(): String
+        +setName(String): void
+    }
+    
+    ENTITY WeblogEntryAttribute {
+        -id: String
+        -weblogEntry: WeblogEntry
+        -name: String
+        -value: String
+        +getId(): String
+        +getWeblogEntry(): WeblogEntry
+        +getName(): String
+        +getValue(): String
+    }
+}
+
+package "UI Controllers" as UIControllers {
+    
+    CONTROLLER EntryEdit {
+        -actionName: String
+        -bean: EntryBean
+        -entry: WeblogEntry
+        +EntryEdit(): void
+        +myPrepare(): void
+        +execute(): String
+        +edit(): String
+        +add(): String
+        +saveDraft(): String
+        +publish(): String
+        -save(): String
+        +delete(): String
+        +getBean(): EntryBean
+        +setBean(EntryBean): void
+        +getEntry(): WeblogEntry
+        +setEntry(WeblogEntry): void
+        +getCategories(): List<WeblogCategory>
+        +getRecentPublishedEntries(): List<WeblogEntry>
+    }
+    
+    class EntryBean {
+        -id: String
+        -title: String
+        -text: String
+        -summary: String
+        -categoryId: String
+        -tagsAsString: String
+        -status: String
+        -allowComments: boolean
+        -commentDays: Integer
+        -rightToLeft: Boolean
+        -pinnedToMain: Boolean
+        -plugins: String
+        -pubDateString: String
+        -pubTimeString: String
+        +getId(): String
+        +setId(String): void
+        +getTitle(): String
+        +setTitle(String): void
+        +getText(): String
+        +setText(String): void
+        +getSummary(): String
+        +setSummary(String): void
+        +getCategoryId(): String
+        +setCategoryId(String): void
+        +getTagsAsString(): String
+        +setTagsAsString(String): void
+        +getStatus(): String
+        +setStatus(String): void
+        +getAllowComments(): boolean
+        +setAllowComments(boolean): void
+        +getCommentDays(): Integer
+        +setCommentDays(Integer): void
+        +getPubDateString(): String
+        +setPubDateString(String): void
+        +getPubTimeString(): String
+        +setPubTimeString(String): void
+        +copyTo(WeblogEntry): void
+        +copyFrom(WeblogEntry): void
+    }
+    
+    CONTROLLER Entries {
+        -bean: EntriesBean
+        -pager: WeblogEntriesPager
+        +execute(): String
+        +getEntries(): List<WeblogEntry>
+        +getBean(): EntriesBean
+        +setBean(EntriesBean): void
+        +getPager(): WeblogEntriesPager
+        +setPager(WeblogEntriesPager): void
+    }
+    
+    class EntriesBean {
+        -categoryId: String
+        -status: String
+        -sortBy: String
+        -page: int
+        +getCategoryId(): String
+        +setCategoryId(String): void
+        +getStatus(): String
+        +setStatus(String): void
+        +getSortBy(): String
+        +setSortBy(String): void
+        +getPage(): int
+        +setPage(int): void
+    }
+    
+    CONTROLLER Comments {
+        -bean: CommentsBean
+        -pager: CommentsPager
+        +execute(): String
+        +query(): String
+        +delete(): String
+        +update(): String
+        +getBean(): CommentsBean
+        +setBean(CommentsBean): void
+        +getPager(): CommentsPager
+        +setPager(CommentsPager): void
+    }
+    
+    class CommentsBean {
+        -entryId: String
+        -startDateString: String
+        -endDateString: String
+        -approvedString: String
+        -page: int
+        -approvedComments: String[]
+        -spamComments: String[]
+        -deleteComments: String[]
+        +getEntryId(): String
+        +setEntryId(String): void
+        +getApprovedString(): String
+        +setApprovedString(String): void
+        +getPage(): int
+        +setPage(int): void
+        +getApprovedComments(): String[]
+        +setApprovedComments(String[]): void
+        +getSpamComments(): String[]
+        +setSpamComments(String[]): void
+        +getDeleteComments(): String[]
+        +setDeleteComments(String[]): void
+    }
+    
+    CONTROLLER CreateWeblog {
+        -bean: CreateWeblogBean
+        +execute(): String
+        +save(): String
+        +myValidate(): void
+        +getBean(): CreateWeblogBean
+        +setBean(CreateWeblogBean): void
+    }
+    
+    class CreateWeblogBean {
+        -handle: String
+        -name: String
+        -description: String
+        -emailAddress: String
+        -locale: String
+        -timeZone: String
+        -theme: String
+        +getHandle(): String
+        +setHandle(String): void
+        +getName(): String
+        +setName(String): void
+        +getDescription(): String
+        +setDescription(String): void
+        +getEmailAddress(): String
+        +setEmailAddress(String): void
+        +getLocale(): String
+        +setLocale(String): void
+        +getTimeZone(): String
+        +setTimeZone(String): void
+        +getTheme(): String
+        +setTheme(String): void
+    }
+}
+
+package "Rendering Engine" as RenderingEngine {
+    
+    INTERFACE Renderer {
+        +render(Map<String,Object>, Writer): void
+    }
+    
+    INTERFACE RendererFactory {
+        +getRenderer(Template, DeviceType): Renderer
+    }
+    
+    SERVICE RendererManager {
+        -rendererFactories: List<RendererFactory>
+        +{static}getRenderer(Template, DeviceType): Renderer
+        +addRendererFactory(RendererFactory): void
+    }
+    
+    SERVICE VelocityRenderer {
+        -renderTemplate: Template
+        -velocityTemplate: org.apache.velocity.Template
+        -deviceType: DeviceType
+        +VelocityRenderer(Template, DeviceType): void
+        +render(Map<String,Object>, Writer): void
+        -renderException(Map<String,Object>, Writer, String): void
+    }
+    
+    SERVICE VelocityRendererFactory {
+        +getRenderer(Template, DeviceType): Renderer
+        -getVelocityEngine(): VelocityEngine
+    }
+    
+    class WeblogPageRequest {
+        -weblog: Weblog
+        -weblogEntry: WeblogEntry
+        -weblogPageName: String
+        -weblogAnchor: String
+        -weblogCategoryName: String
+        -weblogDate: String
+        -tags: List<String>
+        -pageNum: int
+        -locale: String
+        -deviceType: DeviceType
+        +getWeblog(): Weblog
+        +setWeblog(Weblog): void
+        +getWeblogEntry(): WeblogEntry
+        +setWeblogEntry(WeblogEntry): void
+        +getWeblogPageName(): String
+        +setWeblogPageName(String): void
+        +getWeblogAnchor(): String
+        +setWeblogAnchor(String): void
+        +getWeblogCategoryName(): String
+        +setWeblogCategoryName(String): void
+        +getWeblogDate(): String
+        +setWeblogDate(String): void
+        +getTags(): List<String>
+        +setTags(List<String>): void
+        +getPageNum(): int
+        +setPageNum(int): void
+        +getLocale(): String
+        +setLocale(String): void
+        +getDeviceType(): DeviceType
+        +setDeviceType(DeviceType): void
+    }
+    
+    class WeblogFeedRequest {
+        -weblog: Weblog
+        -type: String
+        -format: String
+        -categoryName: String
+        -tags: List<String>
+        -excerpts: boolean
+        -locale: String
+        +getWeblog(): Weblog
+        +setWeblog(Weblog): void
+        +getType(): String
+        +setType(String): void
+        +getFormat(): String
+        +setFormat(String): void
+        +getCategoryName(): String
+        +setCategoryName(String): void
+        +getTags(): List<String>
+        +setTags(List<String>): void
+        +getExcerpts(): boolean
+        +setExcerpts(boolean): void
+        +getLocale(): String
+        +setLocale(String): void
+    }
+}
+
+package "Content Fetching Models" as ContentFetching {
+    
+    INTERFACE Model {
+        +getModelName(): String
+        +init(Map<String,Object>): void
+    }
+    
+    SERVICE ModelLoader {
+        -log: Log
+        +{static}loadModels(String, Map<String,Object>, Map<String,Object>, boolean): void
+    }
+    
+    SERVICE PageModel {
+        -pageRequest: WeblogPageRequest
+        -weblog: Weblog
+        +PageModel(): void
+        +getModelName(): String
+        +init(Map<String,Object>): void
+        +getWeblogEntry(): WeblogEntryWrapper
+        +getWeblog(): WeblogWrapper
+        +getWeblogCategories(): List<WeblogCategoryWrapper>
+        +getRecentWeblogEntries(): List<WeblogEntryWrapper>
+        +getPopularTags(): List<TagStatWrapper>
+    }
+    
+    SERVICE FeedModel {
+        -feedRequest: WeblogFeedRequest
+        +FeedModel(): void
+        +getModelName(): String
+        +init(Map<String,Object>): void
+        +getWeblogEntries(): List<WeblogEntryWrapper>
+        +getWeblog(): WeblogWrapper
+    }
+    
+    SERVICE ConfigModel {
+        +ConfigModel(): void
+        +getModelName(): String
+        +init(Map<String,Object>): void
+        +getSiteTitle(): String
+        +getSiteDescription(): String
+        +getAbsoluteURL(): String
+        +isSiteSearchEnabled(): boolean
+        +isUserThemesEnabled(): boolean
+    }
+    
+    SERVICE UtilitiesModel {
+        +UtilitiesModel(): void
+        +getModelName(): String
+        +init(Map<String,Object>): void
+        +truncateNicely(String, int, int, String): String
+        +removeHTML(String): String
+        +escapeHTML(String): String
+        +format(Date, String): String
+    }
+}
+
+package "Wrapper Classes" as Wrappers {
+    
+    class WeblogWrapper {
+        -pojo: Weblog
+        -urlStrategy: URLStrategy
+        +WeblogWrapper(Weblog, URLStrategy): void
+        +{static}wrap(Weblog, URLStrategy): WeblogWrapper
+        +getTemplateByAction(ComponentType): ThemeTemplateWrapper
+        +getTemplateByName(String): ThemeTemplateWrapper
+        +getTemplateByLink(String): ThemeTemplateWrapper
+        +getTemplates(): List<ThemeTemplateWrapper>
+        +getId(): String
+        +getHandle(): String
+        +getName(): String
+        +getTagline(): String
+        +getCreator(): UserWrapper
+        +getEnableBloggerApi(): Boolean
+        +getBloggerCategory(): WeblogCategoryWrapper
+        +getEditorPage(): String
+        +getBannedwordslist(): String
+        +getAllowComments(): Boolean
+        +getDefaultAllowComments(): Boolean
+        +getDefaultCommentDays(): int
+        +getModerateComments(): Boolean
+        +getAnalyticsCode(): String
+        +getEmailComments(): Boolean
+        +getEmailAddress(): String
+        +getEditorTheme(): String
+        +getLocale(): String
+        +getTimeZone(): String
+        +getDateCreated(): Date
+        +getLastModified(): Date
+        +getVisible(): Boolean
+        +getActive(): Boolean
+        +getEntryDisplayCount(): int
+        +getRecentWeblogEntries(int): List<WeblogEntryWrapper>
+        +getRecentWeblogEntries(String, int): List<WeblogEntryWrapper>
+        +getRecentWeblogEntriesByTag(String, int): List<WeblogEntryWrapper>
+        +getWeblogEntry(String): WeblogEntryWrapper
+        +getWeblogCategories(): List<WeblogCategoryWrapper>
+        +getWeblogCategoryByName(String): WeblogCategoryWrapper
+        +getAggregatedWeblogCategories(): List<WeblogCategoryWrapper>
+        +getPojo(): Weblog
+    }
+    
+    class WeblogEntryWrapper {
+        -pojo: WeblogEntry
+        -urlStrategy: URLStrategy
+        +WeblogEntryWrapper(WeblogEntry, URLStrategy): void
+        +{static}wrap(WeblogEntry, URLStrategy): WeblogEntryWrapper
+        +getId(): String
+        +getTitle(): String
+        +getDisplayTitle(): String
+        +getLink(): String
+        +getText(): String
+        +getDisplayContent(): String
+        +getTransformedText(): String
+        +getTransformedSummary(): String
+        +getSummary(): String
+        +getSearchDescription(): String
+        +getContentType(): String
+        +getContentSrc(): String
+        +getAnchor(): String
+        +getEntryAttributes(): List<WeblogEntryAttributeWrapper>
+        +findEntryAttribute(String): String
+        +getPubTime(): Timestamp
+        +getUpdateTime(): Timestamp
+        +getStatus(): PubStatus
+        +getAllowComments(): Boolean
+        +getCommentDays(): Integer
+        +getRightToLeft(): Boolean
+        +getPinnedToMain(): Boolean
+        +getLocale(): String
+        +getWebsite(): WeblogWrapper
+        +getCreator(): UserWrapper
+        +getCategory(): WeblogCategoryWrapper
+        +getCategories(): List<WeblogCategoryWrapper>
+        +getPermalink(): String
+        +getPermaLink(): String
+        +getCommentsLink(): String
+        +getPlugins(): String
+        +getPluginsList(): List<String>
+        +getRss09xDescription(): String
+        +getRss09xDescription(int): String
+        +displayContent(String): String
+        +formatPubTime(String): String
+        +formatUpdateTime(String): String
+        +getComments(): List<WeblogEntryCommentWrapper>
+        +getComments(boolean, boolean): List<WeblogEntryCommentWrapper>
+        +getCommentCount(): int
+        +getCommentsStillAllowed(): boolean
+        +getTags(): List<WeblogEntryTagWrapper>
+        +getTagsAsString(): String
+        +getPojo(): WeblogEntry
+    }
+    
+    class WeblogEntryCommentWrapper {
+        -pojo: WeblogEntryComment
+        -urlStrategy: URLStrategy
+        +WeblogEntryCommentWrapper(WeblogEntryComment, URLStrategy): void
+        +{static}wrap(WeblogEntryComment, URLStrategy): WeblogEntryCommentWrapper
+        +getId(): String
+        +getWeblogEntry(): WeblogEntryWrapper
+        +getName(): String
+        +getEmail(): String
+        +getUrl(): String
+        +getContent(): String
+        +getPostTime(): Timestamp
+        +getStatus(): ApprovalStatus
+        +getNotify(): Boolean
+        +getRemoteHost(): String
+        +getReferrer(): String
+        +getUserAgent(): String
+        +getPlugins(): String
+        +getContentType(): String
+        +getApproved(): Boolean
+        +getPending(): Boolean
+        +getSpam(): Boolean
+        +getTimestamp(): String
+        +getPojo(): WeblogEntryComment
+    }
+    
+    class WeblogCategoryWrapper {
+        -pojo: WeblogCategory
+        -urlStrategy: URLStrategy
+        +WeblogCategoryWrapper(WeblogCategory, URLStrategy): void
+        +{static}wrap(WeblogCategory, URLStrategy): WeblogCategoryWrapper
+        +getId(): String
+        +getName(): String
+        +getDescription(): String
+        +getImage(): String
+        +getPosition(): int
+        +getWeblog(): WeblogWrapper
+        +getPojo(): WeblogCategory
+    }
+    
+    class WeblogEntryAttributeWrapper {
+        -pojo: WeblogEntryAttribute
+        +WeblogEntryAttributeWrapper(WeblogEntryAttribute): void
+        +{static}wrap(WeblogEntryAttribute): WeblogEntryAttributeWrapper
+        +getId(): String
+        +getName(): String
+        +getValue(): String
+        +getPojo(): WeblogEntryAttribute
+    }
+    
+    class WeblogEntryTagWrapper {
+        -pojo: WeblogEntryTag
+        +WeblogEntryTagWrapper(WeblogEntryTag): void
+        +{static}wrap(WeblogEntryTag): WeblogEntryTagWrapper
+        +getId(): String
+        +getName(): String
+        +getPojo(): WeblogEntryTag
+    }
+}
+
+package "Utilities" as Utils {
+    SERVICE MailUtil {
+        -{static}log: Log
+        +{static}sendEmailNotification(WeblogEntryComment, RollerMessages, I18nMessages, boolean): void
+    }
+    
+    class CommentsPager {
+        -weblog: Weblog
+        -pageNum: int
+        -length: int
+        -comments: List<WeblogEntryCommentWrapper>
+        +getItems(): List<WeblogEntryCommentWrapper>
+        +getHomeLink(): String
+        +getNextLink(): String
+        +getPrevLink(): String
+    }
+}
+
+
+' ===============================
+' FACTORY & INITIALIZATION
+' ===============================
+WebloggerFactory ..> Weblogger : creates
+WebloggerFactory ..> WebloggerImpl : creates
+Weblogger <|.. WebloggerImpl : implements
+WebloggerImpl o-- JPAWeblogManagerImpl : aggregates
+WebloggerImpl o-- JPAWeblogEntryManagerImpl : aggregates
+
+
+' ===============================
+' INTERFACE IMPLEMENTATIONS (is-a)
+' ===============================
+WeblogManager <|.. JPAWeblogManagerImpl : implements
+WeblogEntryManager <|.. JPAWeblogEntryManagerImpl : implements
+
+' ===============================
+' CORE ENTITY RELATIONSHIPS
+' ===============================
+' Composition: Weblog owns these entities (cannot exist independently)
+Weblog *--{ WeblogEntry : owns/contains 
+Weblog *--{ WeblogCategory : owns/contains 
+Weblog *--{ WeblogTemplate : owns/contains 
+' Weblog *--{ WeblogBookmarkFolder : owns/contains 
+' Weblog *--{ MediaFileDirectory : owns/contains 
+
+' Aggregation: Entities reference but don't own parent
+WeblogEntry }o--|| Weblog : part of
+WeblogEntry }o--|| WeblogCategory : categorized in
+' WeblogEntry }o--|| PubStatus : has status (aggregation-enum)
+
+' Composition: WeblogEntry owns comments, attributes, tags
+WeblogEntry *--{ WeblogEntryComment : owns/contains 
+WeblogEntry *--{ WeblogEntryAttribute : owns/contains 
+WeblogEntry *--{ WeblogEntryTag : owns/contains 
+
+
+WeblogCategory }o--|| Weblog : belongs to
+
+' ===============================
+' MANAGER IMPLEMENTATION LAYER
+' ===============================
+' JPAWeblogManagerImpl Implementation
+JPAWeblogManagerImpl --o WebloggerImpl : uses
+' JPAWeblogManagerImpl --> JPAPersistenceStrategy : uses
+JPAWeblogManagerImpl --> Weblog : manages
+JPAWeblogManagerImpl --> WeblogEntry : removes/manages
+JPAWeblogManagerImpl --> WeblogCategory : manages
+JPAWeblogManagerImpl --> WeblogTemplate : manages
+' JPAWeblogManagerImpl --> CustomTemplateRendition : manages
+
+' JPAWeblogEntryManagerImpl Implementation
+JPAWeblogEntryManagerImpl --o WebloggerImpl : uses
+' JPAWeblogEntryManagerImpl --> JPAPersistenceStrategy : uses
+JPAWeblogEntryManagerImpl --> WeblogEntry : manages
+JPAWeblogEntryManagerImpl --> WeblogEntryComment : manages
+JPAWeblogEntryManagerImpl --> WeblogCategory : manages
+JPAWeblogEntryManagerImpl --> WeblogEntryTag : manages
+JPAWeblogEntryManagerImpl --> WeblogEntryAttribute : manages
+' JPAWeblogEntryManagerImpl --> WeblogEntryTagAggregate : aggregates
+' JPAWeblogEntryManagerImpl --> TagStat : computes
+
+
+' ===============================
+' UI CONTROLLERS (composition of beans)
+' ===============================
+EntryEdit *-- EntryBean
+EntryEdit --> WeblogEntry : edits
+EntryEdit ..> JPAWeblogEntryManagerImpl : manages via
+EntryEdit ..> WeblogCategory : accesses
+
+Entries *-- EntriesBean
+Entries ..> JPAWeblogEntryManagerImpl : queries
+
+Comments *-- CommentsBean
+Comments --> CommentsPager : paginates via
+Comments ..> JPAWeblogEntryManagerImpl : manages via
+
+CreateWeblog *-- CreateWeblogBean
+CreateWeblog ..> JPAWeblogManagerImpl : creates via
+
+' ===============================
+' RENDERING ENGINE (is-a implementations)
+' ===============================
+RendererManager --> VelocityRendererFactory : uses
+RendererFactory <|.. VelocityRendererFactory : implements
+VelocityRendererFactory --> VelocityRenderer : creates
+Renderer <|.. VelocityRenderer : implements
+VelocityRenderer --> WeblogTemplate : renders
+VelocityRenderer --> WeblogPageRequest : processes
+VelocityRenderer --> WeblogFeedRequest : processes
+
+' ===============================
+' CONTENT MODELS (is-a implementations)
+' ===============================
+Model <|.. PageModel : implements
+Model <|.. FeedModel : implements
+Model <|.. ConfigModel : implements
+Model <|.. UtilitiesModel : implements
+
+ModelLoader --> PageModel : loads
+ModelLoader --> FeedModel : loads
+ModelLoader --> ConfigModel : loads
+ModelLoader --> UtilitiesModel : loads
+PageModel --> WeblogPageRequest : uses
+PageModel --> WeblogFeedRequest : uses
+
+' ===============================
+' WRAPPER CLASSES (composition - wrappers own wrapped objects)
+' ===============================
+WeblogEntryWrapper *-- WeblogEntry : wraps 
+' WeblogEntryWrapper --> URLStrategy : uses
+WeblogEntryWrapper --> WeblogWrapper : returns
+WeblogEntryWrapper --> WeblogCategoryWrapper : returns
+WeblogEntryWrapper --> WeblogEntryCommentWrapper : returns
+WeblogEntryWrapper --> WeblogEntryTagWrapper : returns
+WeblogEntryWrapper --> WeblogEntryAttributeWrapper : returns
+
+WeblogEntryCommentWrapper *-- WeblogEntryComment : wraps 
+' WeblogEntryCommentWrapper --> URLStrategy : uses
+
+WeblogCategoryWrapper *-- WeblogCategory : wraps 
+' WeblogCategoryWrapper --> URLStrategy : uses
+' WeblogCategoryWrapper --> WeblogWrapper : returns
+
+WeblogEntryAttributeWrapper *-- WeblogEntryAttribute : wraps 
+WeblogEntryTagWrapper *-- WeblogEntryTag : wraps 
+' TagStatWrapper *-- TagStat : wraps 
+' ThemeTemplateWrapper *-- WeblogTemplate : wraps 
+' UserWrapper *-- User : wraps 
+
+' ===============================
+' CONTENT MODELS WRAPPER USAGE
+' ===============================
+PageModel --> WeblogWrapper : wraps for
+PageModel --> WeblogEntryWrapper : provides
+PageModel --> WeblogCategoryWrapper : provides
+
+FeedModel --> WeblogEntryWrapper : provides
+FeedModel --> WeblogWrapper : provides
+
+ConfigModel --> WeblogWrapper : configures
+UtilitiesModel --> WeblogWrapper : utilities for
+
+' ===============================
+' PAGERS (aggregation - contains wrapped items)
+' ===============================
+' WeblogEntriesPager o-- Weblog : paginates
+' WeblogEntriesPager o--{ WeblogEntryWrapper : contains items
+
+CommentsPager o-- Weblog : paginates
+CommentsPager o--{ WeblogEntryCommentWrapper : contains items
+
+MailUtil ..> WeblogEntryComment : processes
+MailUtil ..> Weblog : notifies owner
+
+' ===============================
+' TAG AGGREGATION
+' ===============================
+' WeblogEntryTagAggregate }o--|| WeblogEntry : aggregates
+WeblogEntry }o--{ WeblogEntryTag : tagging
+
+@enduml

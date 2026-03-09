@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings version="2.0" xmlns="http://java.sun.com/xml/ns/persistence/orm"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_2_0.xsd">
+    <package>org.apache.roller.weblogger.pojos</package>
+    <entity metadata-complete="true" name="WeblogEntryStar"
+            class="org.apache.roller.weblogger.pojos.WeblogEntryStar" access="PROPERTY">
+        <table name="roller_weblogentrystar"/>
+        <named-query name="WeblogEntryStar.getByUser">
+            <query>SELECT s FROM WeblogEntryStar s WHERE s.user = ?1 ORDER BY s.starTime DESC</query>
+        </named-query>
+        <named-query name="WeblogEntryStar.getByUser&amp;WeblogEntry">
+            <query>SELECT s FROM WeblogEntryStar s WHERE s.user = ?1 AND s.weblogEntry = ?2</query>
+        </named-query>
+        <named-query name="WeblogEntryStar.getTrendingEntries">
+            <query>SELECT COUNT(s), s.weblogEntry.id, s.weblogEntry.anchor, s.weblogEntry.title, s.weblogEntry.website.handle FROM WeblogEntryStar s WHERE s.weblogEntry.status = ?1 AND s.weblogEntry.website.visible = TRUE AND s.weblogEntry.website.active = TRUE GROUP BY s.weblogEntry.id, s.weblogEntry.anchor, s.weblogEntry.title, s.weblogEntry.website.handle ORDER BY COUNT(s) DESC</query>
+        </named-query>
+        <attributes>
+            <id name="id">
+                <column name="id"/>
+            </id>
+            <basic name="starTime">
+                <column name="startime" insertable="true" updatable="true" unique="false"/>
+            </basic>
+            <many-to-one name="user" target-entity="org.apache.roller.weblogger.pojos.User">
+                <join-column name="userid" insertable="true" updatable="true" nullable="false"/>
+            </many-to-one>
+            <many-to-one name="weblogEntry" target-entity="org.apache.roller.weblogger.pojos.WeblogEntry">
+                <join-column name="entryid" insertable="true" updatable="true" nullable="false"/>
+            </many-to-one>
+        </attributes>
+    </entity>
+</entity-mappings>

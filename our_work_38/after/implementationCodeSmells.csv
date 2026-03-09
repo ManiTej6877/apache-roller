@@ -1,0 +1,908 @@
+Project Name,Package Name,Type Name,Method Name,Code Smell
+weblogger,org.apache.roller.weblogger.ui.core.filters,InitFilter,getAbsoluteUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.filters,InitFilter,getAbsoluteUrl,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.core.filters,BootstrapFilter,doFilter,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.filters,BootstrapFilter,doFilter,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.filters,BootstrapFilter,isInstallUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.filters,CustomOpenIDAuthenticationProcessingFilter,lookupRealm,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.filters,LoadSaltFilter,doFilter,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core,RollerContext,createPasswordEncoder,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core,RollerContext,createPasswordEncoder,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core,RollerContext,createPasswordEncoder,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core,RollerSession,getRollerSession,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core,RollerSession,getRollerSession,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core,RollerSession,getRollerSession,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,buildMenu,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.util.menu,MenuHelper,elementToParsedTab,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core.security,RollerRememberMeAuthenticationProvider,RollerRememberMeAuthenticationProvider,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.security,CustomUserRegistry,getUserDetailsFromAuthentication,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.security,CustomUserRegistry,getUserDetailsFromAuthentication,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core.security,CustomUserRegistry,getUserDetailsFromAuthentication,Long Identifier
+weblogger,org.apache.roller.weblogger.ui.core.security,CustomUserRegistry,getUserDetailsFromAuthentication,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.security,BasicUserAutoProvision,hasNecessaryFields,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.security,RollerUserDetailsService,loadUserByUsername,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.security,RollerUserDetailsService,loadUserByUsername,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.security,RollerRememberMeServices,RollerRememberMeServices,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.plugins,UIPluginManagerImpl,loadEntryEditorClasses,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,parseWeblogURLDateString,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,parseWeblogURLDateString,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,parseWeblogURLDateString,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,parseWeblogURLDateString,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,computeUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,WeblogCalendarModel,computeTodayMonthUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,BigWeblogCalendarModel,getContent,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,BigWeblogCalendarModel,getContent,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,BigWeblogCalendarModel,getContent,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,BigWeblogCalendarModel,computeUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Complex Method
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Long Statement
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,doStartTag,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,buildDayNames,Magic Number
+weblogger,org.apache.roller.weblogger.ui.core.tags.calendar,CalendarTag,buildDayNames,Magic Number
+weblogger,org.apache.roller.weblogger.ui.tags,WordWrapTag,wordWrap,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.tags,WordWrapTag,wordWrap,Complex Method
+weblogger,org.apache.roller.weblogger.ui.tags,WordWrapTag,wordWrap,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Install,getDatabaseProductName,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Install,getDatabaseProductName,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,save,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,myValidate,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Profile,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,execute,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,retryActivationCode,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,myValidate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.core,Register,myValidate,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.core,CreateWeblog,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,isUserIsAdmin,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getHoursList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getMinutesList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UIAction,getCommentDaysList,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UISecurityInterceptor,doIntercept,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UISecurityInterceptor,doIntercept,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.util,UISecurityInterceptor,doIntercept,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalCommentManagement,buildBaseUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalCommentManagement,delete,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalCommentManagement,update,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalCommentManagementBean,getStartDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalCommentManagementBean,getEndDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,CreateUserBean,copyFrom,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,save,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,myValidate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,myValidate,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,UserEdit,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.admin,GlobalConfig,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,StylesheetEdit,copyStylesheet,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,StylesheetEdit,delete,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myValidate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileView,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryEdit,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryEdit,getPreviewURL,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryEdit,trackback,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryEdit,getRecentEntries,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,TemplateEdit,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,TemplateEdit,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntriesBean,getStartDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntriesBean,getEndDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,ThemeEdit,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,ThemeEdit,myPrepare,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,ThemeEdit,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,ThemeEdit,isFirstCustomization,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryAddWithMediaFile,execute,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryAddWithMediaFile,execute,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,EntryAddWithMediaFile,execute,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MembersInvite,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileSearchBean,copyTo,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileSearchBean,copyTo,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileSearchBean,copyTo,Missing default
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,BookmarksImport,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Templates,execute,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Templates,execute,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Templates,remove,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Templates,remove,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Templates,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Members,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,CommentsBean,getStartDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,CommentsBean,getEndDate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,BookmarkEdit,myValidate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,BookmarkEdit,myValidate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileAdd,myPrepare,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileAdd,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,MediaFileAdd,save,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Entries,buildBaseUrl,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Entries,buildBaseUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Entries,getSortByOptions,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Entries,getSortByOptions,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Comments,buildBaseUrl,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Comments,delete,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,Comments,update,Complex Method
+weblogger,org.apache.roller.weblogger.ui.struts2.editor,WeblogConfig,save,Long Statement
+weblogger,org.apache.roller.weblogger.ui.struts2.ajax,CommentDataServlet,doPut,Magic Number
+weblogger,org.apache.roller.weblogger.ui.struts2.ajax,UserDataServlet,doGet,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.struts2.ajax,UserDataServlet,doGet,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,WeblogRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,WeblogRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,WeblogRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,WeblogRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,WeblogRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogRequest,getLocaleInstance,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogFeedRequest,WeblogFeedRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPreviewResourceRequest,getTheme,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogCommentRequest,WeblogCommentRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogCommentRequest,WeblogCommentRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPreviewRequest,getTheme,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPreviewRequest,getWeblogEntry,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,ModDateHeaderUtil,respondIfNotModified,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,ModDateHeaderUtil,respondIfNotModified,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogTrackbackRequest,WeblogTrackbackRequest,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogTrackbackRequest,WeblogTrackbackRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogTrackbackRequest,WeblogTrackbackRequest,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogTrackbackRequest,WeblogTrackbackRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogSearchRequest,WeblogSearchRequest,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,WeblogPageRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,isValidDateString,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,isValidDateString,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util,WeblogPageRequest,isValidDateString,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,SiteWideCache,generateKey,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,SiteWideCache,generateKey,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,SiteWideCache,generateKey,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,PlanetCache,PlanetCache,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,PlanetCache,generateKey,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,WeblogPageCache,generateKey,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,WeblogPageCache,generateKey,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.cache,WeblogFeedCache,generateKey,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.mobile,DeviceUtils,getRequiredCurrentDevice,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.util.mobile,LiteDeviceResolver,resolveDevice,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.util.mobile,LiteDeviceResolver,resolveDevice,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.mobile,LiteDeviceResolver,resolveDevice,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.util.mobile,LiteDeviceResolver,init,Long Identifier
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,TrackbackLinkbackCommentValidator,validate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,TrackbackLinkbackCommentValidator,validate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,TrackbackLinkbackCommentValidator,validate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,AkismetCommentValidator,validate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,MathCommentAuthenticator,getHtml,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,MathCommentAuthenticator,getHtml,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,MathCommentAuthenticator,getHtml,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,MathCommentAuthenticator,authenticate,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,LdapCommentAuthenticator,authenticate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,LdapCommentAuthenticator,authenticate,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,LdapCommentAuthenticator,validateUsernamePass,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,LdapCommentAuthenticator,validateRollerProperties,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.plugins.comments,LdapCommentAuthenticator,validateRollerProperties,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesDayPager,WeblogEntriesDayPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesDayPager,WeblogEntriesDayPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesDayPager,WeblogEntriesDayPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesDayPager,WeblogEntriesDayPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesListPager,WeblogEntriesListPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,UsersPager,UsersPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,UsersPager,UsersPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,SearchResultsFeedPager,SearchResultsFeedPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,SearchResultsFeedPager,SearchResultsFeedPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPreviewPager,WeblogEntriesPreviewPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,WeblogEntriesPermalinkPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getNextName,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getNextName,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getPrevName,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getPrevName,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getNextEntry,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getNextEntry,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getPrevEntry,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesPermalinkPager,getPrevEntry,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesLatestPager,WeblogEntriesLatestPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,CommentsPager,CommentsPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,AbstractWeblogEntriesPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,AbstractWeblogEntriesPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,parseDate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,parseDate,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,parseDate,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,parseDate,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,AbstractWeblogEntriesPager,createURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,PlanetEntriesPager,PlanetEntriesPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogEntriesMonthPager,WeblogEntriesMonthPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogsPager,WeblogsPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,WeblogsPager,WeblogsPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.pagers,SearchResultsPager,SearchResultsPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,init,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,init,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,CommentServlet,doPost,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PreviewResourceServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,ResourceServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PageServlet,processReferrer,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PlanetFeedServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PlanetFeedServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,PlanetFeedServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,FeedServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,FeedServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,FeedServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,FeedServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,FeedServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,TrackbackServlet,doPost,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,TrackbackServlet,doPost,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,TrackbackServlet,doPost,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,TrackbackServlet,doPost,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,TrackbackServlet,doPost,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,MediaResourceServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,SearchServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,SearchServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering.servlets,SearchServlet,doGet,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,handleRequest,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,calculateForwardUrl,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,calculateForwardUrl,Long Method
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,calculateForwardUrl,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,calculateForwardUrl,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,calculateForwardUrl,Missing default
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isWeblog,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering,WeblogRequestMapper,isLocale,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,VelocityRendererFactory,getRenderer,Empty catch clause
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,ThemeResourceLoader,getResourceReader,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,ThemeResourceLoader,getResourceReader,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,ThemeResourceLoader,getResourceReader,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,WebappResourceLoader,init,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,WebappResourceLoader,getResourceReader,Complex Method
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,WebappResourceLoader,getResourceReader,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.velocity,WebappResourceLoader,getCachedFile,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.mobile,MobileDeviceRepository,isMobileDevice,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.mobile,MobileDeviceRepository,isMobileDevice,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.mobile,MobileDeviceRepository,isMobileDevice,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Complex Conditional
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PageModel,getWeblogEntriesPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.model,CalendarModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedModel,FeedEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedModel,FeedCommentsPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedModel,FeedFilesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedModel,FeedFilesPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedEntriesPager,FeedEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedCommentsPager,FeedCommentsPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedFilesPager,FeedFilesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,FeedFilesPager,FeedFilesPager,Magic Number
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SearchResultsModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getWeblogEntriesPager,Long Parameter List
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getCommentsPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getUsersByLetterPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getNewWeblogs,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SiteModel,getHotWeblogs,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PreviewURLModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SearchResultsFeedModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SearchResultsFeedModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,SearchResultsFeedModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PreviewPageModel,init,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PreviewPageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.ui.rendering.model,PreviewPageModel,getWeblogEntriesPager,Long Statement
+weblogger,org.apache.roller.weblogger.planet.ui,PlanetConfig,save,Complex Conditional
+weblogger,org.apache.roller.weblogger.planet.ui,PlanetConfig,save,Complex Method
+weblogger,org.apache.roller.weblogger.planet.tasks,SyncWebsitesTask,runTask,Long Statement
+weblogger,org.apache.roller.weblogger.planet.business,WebloggerRomeFeedFetcher,fetchSubscription,Complex Method
+weblogger,org.apache.roller.weblogger.planet.business,WebloggerRomeFeedFetcher,fetchSubscription,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.oauth,AuthorizationServlet,returnToConsumer,Complex Conditional
+weblogger,org.apache.roller.weblogger.webservices.oauth,AuthorizationServlet,returnToConsumer,Long Statement
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomService,RollerAtomService,Long Statement
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,getEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,deleteEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,isEntryURI,Complex Conditional
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,isEntryURI,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,isEntryURI,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,authenticateWSSE,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,authenticateWSSE,Long Statement
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,RollerAtomHandler,oneSecondThrottle,Empty catch clause
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,getEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,getCollection,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,getCollection,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,getCollection,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,getCollection,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,putEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,putEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,deleteEntry,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,copyToRollerEntry,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,EntryCollection,copyToRollerEntry,Long Statement
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,postMedia,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,getCollection,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,getCollection,Empty catch clause
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,getCollection,Long Method
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,getCollection,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,filePathFromPathInfo,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,filePathFromPathInfo,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,filePathFromPathInfo,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.atomprotocol,MediaCollection,createFileName,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.tagdata,TagDataServlet,doGet,Complex Conditional
+weblogger,org.apache.roller.weblogger.webservices.tagdata,TagDataServlet,doGet,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.tagdata,TagDataServlet,doGet,Long Method
+weblogger,org.apache.roller.weblogger.webservices.tagdata,TagDataServlet,doGet,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,editPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,editPost,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,editPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,newPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,newPost,Complex Method
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,newPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,newPost,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,newPost,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,MetaWeblogAPIHandler,createCategoryStruct,Long Statement
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,deletePost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,setTemplate,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,getTemplate,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,getUsersBlogs,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,editPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,newPost,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,newPost,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,newPost,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,newPost,Magic Number
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BloggerAPIHandler,getRecentPosts,Long Parameter List
+weblogger,org.apache.roller.weblogger.webservices.xmlrpc,BaseAPIHandler,validate,Complex Method
+weblogger,org.apache.roller.weblogger.util,MediacastUtil,lookupResource,Magic Number
+weblogger,org.apache.roller.weblogger.util,Trackback,send,Long Statement
+weblogger,org.apache.roller.weblogger.util,Trackback,send,Magic Number
+weblogger,org.apache.roller.weblogger.util,Trackback,parseTrackbackResponse,Empty catch clause
+weblogger,org.apache.roller.weblogger.util,Trackback,parseTrackbackResponse,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,main,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,savePasswords,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,encryptionOn,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,encryptionOn,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,encryptionOff,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,resetPassword,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,grantAdmin,Long Statement
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,grantAdmin,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,grantAdmin,Magic Number
+weblogger,org.apache.roller.weblogger.util,PasswordUtility,grantAdmin,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,removeHTML,Complex Method
+weblogger,org.apache.roller.weblogger.util,Utilities,copyFile,Empty catch clause
+weblogger,org.apache.roller.weblogger.util,Utilities,copyInputToOutput,Empty catch clause
+weblogger,org.apache.roller.weblogger.util,Utilities,copyInputToOutput,Empty catch clause
+weblogger,org.apache.roller.weblogger.util,Utilities,encodePassword,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,encodePassword,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,encodePassword,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,encodePassword,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,removeVisibleHTMLTags,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,Utilities,removeVisibleHTMLTags,Complex Method
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,toBase64,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,stripInvalidTagCharacters,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,Utilities,stripInvalidTagCharacters,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,stripInvalidTagCharacters,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,stripInvalidTagCharacters,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,stripInvalidTagCharacters,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,transformToHTMLSubset,Long Identifier
+weblogger,org.apache.roller.weblogger.util,Utilities,transformToHTMLSubset,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,transformToHTMLSubset,Magic Number
+weblogger,org.apache.roller.weblogger.util,Utilities,getContentTypeFromFileName,Empty catch clause
+weblogger,org.apache.roller.weblogger.util,Utilities,hasNameAndDomain,Magic Number
+weblogger,org.apache.roller.weblogger.util,BannedwordslistChecker,checkReferrer,Long Statement
+weblogger,org.apache.roller.weblogger.util,BannedwordslistChecker,testComment,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,BannedwordslistChecker,testComment,Long Statement
+weblogger,org.apache.roller.weblogger.util,BannedwordslistChecker,testComment,Long Statement
+weblogger,org.apache.roller.weblogger.util,LRUCache2,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LRUCache2,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LRUCache2,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,extractByParsingHtml,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,extractByParsingHtml,Magic Number
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,extractByParsingHtml,Magic Number
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleStartTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleStartTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleSimpleTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleSimpleTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleSimpleTag,Complex Method
+weblogger,org.apache.roller.weblogger.util,LinkbackExtractor,handleEndTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleStartTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleStartTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleSimpleTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleSimpleTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleSimpleTag,Complex Method
+weblogger,org.apache.roller.weblogger.util,LinkbackCallback,handleEndTag,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,Bannedwordslist,downloadBannedwordslist,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,Bannedwordslist,downloadBannedwordslist,Long Statement
+weblogger,org.apache.roller.weblogger.util,Bannedwordslist,loadBannedwordslistFromFile,Long Statement
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Complex Method
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Magic Number
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Magic Number
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Magic Number
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Magic Number
+weblogger,org.apache.roller.weblogger.util,I18nUtils,toLocale,Magic Number
+weblogger,org.apache.roller.weblogger.util,IPBanList,addBannedIp,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendPendingEntryNotice,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendPendingEntryNotice,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendPendingEntryNotice,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendWeblogInvitation,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendWeblogInvitation,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendWeblogInvitation,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendWeblogInvitation,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendUserActivationEmail,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendUserActivationEmail,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendEmailNotification,Complex Method
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendEmailNotification,Long Method
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendEmailNotification,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendEmailNotification,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendEmailNotification,Long Statement
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendMessage,Complex Method
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendMessage,Long Parameter List
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendTextMessage,Long Parameter List
+weblogger,org.apache.roller.weblogger.util,MailUtil,sendHTMLMessage,Long Parameter List
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Complex Conditional
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Complex Method
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Long Method
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Magic Number
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Magic Number
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,sanitizer,Magic Number
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,tokenize,Magic Number
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,tokenize,Magic Number
+weblogger,org.apache.roller.weblogger.util,HTMLSanitizer,replaceAllNoRegex,Long Statement
+weblogger,org.apache.roller.weblogger.util.cache,LRUCacheImpl,LRUCacheImpl,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRUCacheImpl,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRUCacheImpl,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRUCacheImpl,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRULinkedHashMap,LRULinkedHashMap,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,ExpiringLRUCacheFactoryImpl,constructCache,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,ExpiringLRUCacheFactoryImpl,constructCache,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,ExpiringLRUCacheFactoryImpl,constructCache,Magic Number
+weblogger,org.apache.roller.weblogger.util.cache,LRUCacheFactoryImpl,constructCache,Magic Number
+weblogger,org.apache.roller.weblogger.config,PingConfig,getQueueProcessingIntervalMins,Long Identifier
+weblogger,org.apache.roller.weblogger.config,PingConfig,getQueueProcessingIntervalMins,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,getDisablePingUsage,Long Identifier
+weblogger,org.apache.roller.weblogger.config,PingConfig,getSuspendPingProcessing,Long Identifier
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Complex Method
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Long Identifier
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Magic Number
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializeCommonTargets,Magic Number
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializePingVariants,Complex Method
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializePingVariants,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializePingVariants,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializePingVariants,Magic Number
+weblogger,org.apache.roller.weblogger.config,PingConfig,initializePingVariants,Magic Number
+weblogger,org.apache.roller.weblogger.config,PingConfig,getIntegerProperty,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,getIntegerProperty,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,getIntegerProperty,Long Statement
+weblogger,org.apache.roller.weblogger.config,PingConfig,getBooleanProperty,Long Statement
+weblogger,org.apache.roller.weblogger.config.runtime,PropertyDef,setRows,Empty catch clause
+weblogger,org.apache.roller.weblogger.config.runtime,PropertyDef,setCols,Empty catch clause
+weblogger,org.apache.roller.weblogger.business,AbstractURLStrategy,getActionURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,WebloggerFactory,bootstrap,Long Statement
+weblogger,org.apache.roller.weblogger.business,WeblogEntryManager,getMostCommentedWeblogEntries,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,WeblogEntryManager,removeMatchingComments,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,WeblogEntryManager,getTags,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,FileContentManager,canSave,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogCommentURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogCollectionURL,Complex Method
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogCollectionURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogPageURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogFeedURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MultiWeblogURLStrategy,getWeblogSearchURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,TestTask,getLeaseTime,Magic Number
+weblogger,org.apache.roller.weblogger.business,TestTask,getInterval,Magic Number
+weblogger,org.apache.roller.weblogger.business,PreviewURLStrategy,getWeblogCollectionURL,Complex Method
+weblogger,org.apache.roller.weblogger.business,PreviewURLStrategy,getWeblogCollectionURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,PreviewURLStrategy,getWeblogPageURL,Complex Method
+weblogger,org.apache.roller.weblogger.business,PreviewURLStrategy,getWeblogPageURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,HitCountQueue,HitCountQueue,Magic Number
+weblogger,org.apache.roller.weblogger.business,GuiceWebloggerProvider,GuiceWebloggerProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business,GuiceWebloggerProvider,GuiceWebloggerProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business,WebloggerImpl,WebloggerImpl,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getActionURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getWeblogCommentURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getWeblogCollectionURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getWeblogPageURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getWeblogFeedURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,URLStrategy,getWeblogSearchURL,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,MailProvider,getTransport,Complex Conditional
+weblogger,org.apache.roller.weblogger.business,UserManager,getUsers,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,DatabaseProvider,DatabaseProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business,DatabaseProvider,DatabaseProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business,DatabaseProvider,DatabaseProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business,WeblogManager,getWeblogs,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,FileContentManagerImpl,canSave,Long Parameter List
+weblogger,org.apache.roller.weblogger.business,FileContentManagerImpl,getDirSize,Complex Conditional
+weblogger,org.apache.roller.weblogger.business,FileContentManagerImpl,checkFileType,Complex Method
+weblogger,org.apache.roller.weblogger.business.plugins.entry,SmileysPlugin,init,Long Statement
+weblogger,org.apache.roller.weblogger.business.plugins.entry,EncodePreTagsPlugin,render,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAAutoPingManagerImpl,removeAutoPing,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWebloggerImpl,JPAWebloggerImpl,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWebloggerImpl,JPAWebloggerImpl,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPropertiesManagerImpl,initialize,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPropertiesManagerImpl,getProperties,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPropertiesManagerImpl,initializeMissingProps,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,getMediaFileDirectoryByName,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,getMediaFileDirectoryByName,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,getMediaFileByOriginalPath,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,searchMediaFiles,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,searchMediaFiles,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,searchMediaFiles,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,searchMediaFiles,Missing default
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,searchMediaFiles,Missing default
+weblogger,org.apache.roller.weblogger.business.jpa,JPAMediaFileManagerImpl,upgradeFileStorage,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPersistenceStrategy,JPAPersistenceStrategy,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPersistenceStrategy,JPAPersistenceStrategy,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPersistenceStrategy,refresh,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,saveFolder,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,importOpmlElement,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,getFolder,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,getFolder,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,getDefaultFolder,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,getDefaultFolder,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPABookmarkManagerImpl,getAllFolders,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAOAuthManagerImpl,getServiceProvider,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAOAuthManagerImpl,getConsumer,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAOAuthManagerImpl,getConsumerByKey,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,registerLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,unregisterLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAThreadManagerImpl,unregisterLease,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogTemplateManagerImpl,getTemplateByLink,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogTemplateManagerImpl,getTemplateByAction,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogTemplateManagerImpl,getTemplateByName,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAPingQueueManagerImpl,isAlreadyQueued,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,removeWeblogContents,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,removeWeblogContents,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,updateTagAggregates,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,updateTagAggregates,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,addWeblogContents,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getWeblogByHandle,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getWeblogByHandle,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getWeblogs,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getWeblogs,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getUserWeblogs,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getWeblogHandleLetterMap,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Long Identifier
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogManagerImpl,getMostCommentedWeblogs,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,saveWeblogEntry,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,saveWeblogEntry,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getNextPrevEntries,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getNextPrevEntries,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getWeblogEntries,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getWeblogEntriesPinnedToMain,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getWeblogEntriesPinnedToMain,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getWeblogEntryByAnchor,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,createAnchor,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getComments,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,removeMatchingComments,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getWeblogCategoryByName,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Identifier
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getMostCommentedWeblogEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,applyCommentDefaultsToEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,applyCommentDefaultsToEntries,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getPopularTags,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getPopularTags,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getPopularTags,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getPopularTags,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getPopularTags,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getTags,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getTags,Long Identifier
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getTags,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,updateTagCount,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,updateTagCount,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,updateTagCount,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getHotWeblogs,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,resetHitCount,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getCommentCount,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAWeblogEntryManagerImpl,getEntryCount,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,addUser,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUserByUserName,Complex Method
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsers,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsers,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsers,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsers,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsers,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsersStartingWith,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUsersStartingWith,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getUserNameLetterMap,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,checkPermission,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getWeblogPermission,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getWeblogPermissionIncludingPending,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getWeblogPermissionIncludingPending,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermission,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermission,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermission,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermissionPending,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermissionPending,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,grantWeblogPermissionPending,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,confirmWeblogPermission,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,confirmWeblogPermission,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,declineWeblogPermission,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,declineWeblogPermission,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,revokeWeblogPermission,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,revokeWeblogPermission,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,getWeblogPermissionsIncludingPending,Long Statement
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,hasRole,Magic Number
+weblogger,org.apache.roller.weblogger.business.jpa,JPAUserManagerImpl,revokeRole,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskScheduler,run,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskScheduler,run,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskScheduler,runTasks,Complex Method
+weblogger,org.apache.roller.weblogger.business.runnable,TaskScheduler,runTasks,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskScheduler,runTasks,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskRunner,main,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,TaskRunner,main,Magic Number
+weblogger,org.apache.roller.weblogger.business.runnable,ThreadManagerImpl,initialize,Magic Number
+weblogger,org.apache.roller.weblogger.business.search.lucene,LuceneIndexManager,search,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.search.lucene,LuceneIndexManager,createIndex,Magic Number
+weblogger,org.apache.roller.weblogger.business.search.lucene,LuceneIndexManager,convertHitsToEntryList,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.search.lucene,LuceneIndexManager,convertHitsToEntryList,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.search.lucene,SearchOperation,doRun,Long Statement
+weblogger,org.apache.roller.weblogger.business.search.lucene,SearchOperation,doRun,Long Statement
+weblogger,org.apache.roller.weblogger.business.search.lucene,SearchOperation,doRun,Long Statement
+weblogger,org.apache.roller.weblogger.business.search.lucene,SearchOperation,doRun,Magic Number
+weblogger,org.apache.roller.weblogger.business.search.lucene,IndexUtil,getTerm,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.search.lucene,IndexOperation,getDocument,Complex Method
+weblogger,org.apache.roller.weblogger.business.search.lucene,IndexOperation,beginWriting,Long Statement
+weblogger,org.apache.roller.weblogger.business.search.lucene,RebuildWebsiteIndexOperation,doRun,Complex Method
+weblogger,org.apache.roller.weblogger.business.search,IndexManager,search,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.pings,WeblogUpdatePinger,sendPing,Long Statement
+weblogger,org.apache.roller.weblogger.business.pings,PingQueueProcessor,processQueue,Long Statement
+weblogger,org.apache.roller.weblogger.business.pings,PingQueueProcessor,handlePingError,Long Statement
+weblogger,org.apache.roller.weblogger.business.pings,PingQueueProcessor,handlePingError,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,isCreationRequired,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,isCreationRequired,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,isUpgradeRequired,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,createDatabase,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Complex Method
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeDatabase,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Complex Method
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Method
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Long Statement
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo400,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo500,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo500,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo510,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo510,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo520,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo520,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo610,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,upgradeTo610,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,getDatabaseHandle,Complex Method
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,getDatabaseVersion,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,getDatabaseVersion,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,parseVersionString,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,parseVersionString,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,parseVersionString,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,parseVersionString,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,parseVersionString,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,setDatabaseVersion,Magic Number
+weblogger,org.apache.roller.weblogger.business.startup,DatabaseInstaller,updateDatabaseVersion,Magic Number
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeTemplate,SharedThemeTemplate,Long Parameter List
+weblogger,org.apache.roller.weblogger.business.themes,WeblogCustomTheme,getResource,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Complex Method
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Method
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,SharedThemeFromDir,loadThemeFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,ThemeMetadataParser,unmarshall,Complex Method
+weblogger,org.apache.roller.weblogger.business.themes,ThemeMetadataParser,elementToTemplateMetadata,Complex Method
+weblogger,org.apache.roller.weblogger.business.themes,WeblogSharedTheme,getStylesheet,Long Statement
+weblogger,org.apache.roller.weblogger.business.themes,WeblogSharedTheme,getResource,Empty catch clause
+weblogger,org.apache.roller.weblogger.business.themes,ThemeManagerImpl,ThemeManagerImpl,Complex Conditional
+weblogger,org.apache.roller.weblogger.business.themes,ThemeManagerImpl,importTheme,Complex Method
+weblogger,org.apache.roller.weblogger.business.themes,ThemeManagerImpl,importTheme,Long Method
+weblogger,org.apache.roller.weblogger.business.themes,ThemeManagerImpl,loadAllThemesFromDisk,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,MediaFileComparator,compare,Missing default
+weblogger,org.apache.roller.weblogger.pojos,WeblogPermission,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,WeblogTemplate,addTemplateRendition,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,MediaFile,getThumbnailHeight,Complex Conditional
+weblogger,org.apache.roller.weblogger.pojos,MediaFile,getThumbnailWidth,Complex Conditional
+weblogger,org.apache.roller.weblogger.pojos,PingQueueEntry,PingQueueEntry,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,GlobalPermission,implies,Complex Method
+weblogger,org.apache.roller.weblogger.pojos,StatCount,StatCount,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,User,User,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,Weblog,Weblog,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,Weblog,toString,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,Weblog,getBookmarkFolder,Complex Conditional
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntryTag,WeblogEntryTag,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,WeblogCategory,calculatePosition,Magic Number
+weblogger,org.apache.roller.weblogger.pojos,MediaFileDirectory,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntryComment,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,AutoPing,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntry,WeblogEntry,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntry,getComments,Empty catch clause
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntry,getRss09xDescription,Magic Number
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntry,createAnchorBase,Magic Number
+weblogger,org.apache.roller.weblogger.pojos,WeblogEntry,displayContent,Complex Conditional
+weblogger,org.apache.roller.weblogger.pojos,MediaFileDirectoryComparator,compare,Missing default
+weblogger,org.apache.roller.weblogger.pojos,WeblogBookmark,WeblogBookmark,Long Parameter List
+weblogger,org.apache.roller.weblogger.pojos,WeblogBookmark,calculatePriority,Magic Number
+weblogger,org.apache.roller.weblogger.pojos,WeblogBookmark,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos,CustomTemplateRendition,equals,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogCategoryWrapper,retrieveWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogEntryWrapper,getCategories,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogEntryWrapper,getTags,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogEntryWrapper,getComments,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogEntryWrapper,getComments,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogWrapper,getStylesheet,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogWrapper,getWeblogCategories,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogWrapper,getRecentWeblogEntries,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogWrapper,getRecentWeblogEntriesByTag,Long Statement
+weblogger,org.apache.roller.weblogger.pojos.wrapper,WeblogWrapper,getRecentComments,Long Statement

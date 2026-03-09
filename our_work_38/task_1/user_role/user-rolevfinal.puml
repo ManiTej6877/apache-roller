@@ -1,0 +1,567 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class CreateUserBean {
+  - timeZone: String
+  - list: List<String>
+  - id: String
+  - fullName: String
+  - enabled: Boolean
+  - password: String
+  - emailAddress: String
+  - screenName: String
+  - activationCode: String
+  - administrator: boolean
+  - userName: String
+  - openIdUrl: String
+  - locale: String
+  + getList(): List<String>
+  + getPassword(): String
+  + setPassword(String): void
+  + setLocale(String): void
+  + getId(): String
+  + setOpenIdUrl(String): void
+  + setUserName(String): void
+  + getActivationCode(): String
+  + getUserName(): String
+  + isAdministrator(): boolean
+  + copyTo(User): void
+  + setTimeZone(String): void
+  + setEmailAddress(String): void
+  + setAdministrator(boolean): void
+  + getEnabled(): Boolean
+  + setFullName(String): void
+  + setId(String): void
+  + getScreenName(): String
+  + getEmailAddress(): String
+  + setEnabled(Boolean): void
+  + getLocale(): String
+  + setScreenName(String): void
+  + copyFrom(User): void
+  + getFullName(): String
+  + setList(List<String>): void
+  + getOpenIdUrl(): String
+  + setActivationCode(String): void
+  + getTimeZone(): String
+}
+class GlobalPermission {
+  + ADMIN: String
+  + WEBLOG: String
+  # actions: String
+  + LOGIN: String
+  + toString(): String
+  - actionImplies(String, String): boolean
+  + equals(Object): boolean
+  + implies(Permission): boolean
+  + hashCode(): int
+  + getActions(): String
+  + setActions(String): void
+}
+class JPAUserManagerImpl {
+  - strategy: JPAPersistenceStrategy
+  - userNameToIdMap: Map<String, String>
+  - log: Log
+  + getWeblogPermissionIncludingPending(Weblog, User): WeblogPermission
+  + addUser(User): void
+  + getUserCount(): long
+  + grantWeblogPermission(Weblog, User, List<String>): void
+  + getWeblogPermissions(Weblog): List<WeblogPermission>
+  + getUserByActivationCode(String): User
+  + getWeblogPermissions(User): List<WeblogPermission>
+  + revokeRole(String, User): void
+  + grantWeblogPermissionPending(Weblog, User, List<String>): void
+  + saveUser(User): void
+  + getUsers(Boolean, Date, Date, int, int): List<User>
+  + getWeblogPermissionsIncludingPending(Weblog): List<WeblogPermission>
+  + getUserByUserName(String, Boolean): User
+  + hasRole(String, User): boolean
+  + getUserByUserName(String): User
+  + confirmWeblogPermission(Weblog, User): void
+  + grantRole(String, User): void
+  + removeUser(User): void
+  + getUser(String): User
+  + getUsersStartingWith(String, Boolean, int, int): List<User>
+  + release(): void
+  + getRoles(User): List<String>
+  + checkPermission(RollerPermission, User): boolean
+  + revokeWeblogPermission(Weblog, User, List<String>): void
+  + getUserByOpenIdUrl(String): User
+  + getPendingWeblogPermissions(Weblog): List<WeblogPermission>
+  + getUsersByLetter(char, int, int): List<User>
+  + declineWeblogPermission(Weblog, User): void
+  + getWeblogPermission(Weblog, User): WeblogPermission
+  + getUserNameLetterMap(): Map<String, Long>
+  + getPendingWeblogPermissions(User): List<WeblogPermission>
+}
+class MemberResign {
+  - log: Log
+  + execute(): String
+  + isWeblogRequired(): boolean
+  + requiredWeblogPermissionActions(): List<String>
+  + resign(): String
+}
+class Members {
+  - log: Log
+  - parameters: HttpParameters
+  + getWeblogPermissions(): List<WeblogPermission>
+  + execute(): String
+  + getParameters(): Map<String, Parameter>
+  + setParameters(HttpParameters): void
+  + save(): String
+  + getParameter(String): String
+}
+class MembersInvite {
+  - permissionString: String
+  - log: Log
+  - userName: String
+  + execute(): String
+  + cancel(): String
+  + save(): String
+  + setUserName(String): void
+  + setPermissionString(String): void
+  + getPermissionString(): String
+  + getUserName(): String
+}
+class ObjectPermission {
+  # userName: String
+  # id: String
+  # actions: String
+  # objectId: String
+  # objectType: String
+  # pending: boolean
+  # dateCreated: Date
+  + getObjectId(): String
+  + isPending(): boolean
+  + getDateCreated(): Date
+  + setObjectId(String): void
+  + setDateCreated(Date): void
+  + setId(String): void
+  + getId(): String
+  + setPending(boolean): void
+  + getActions(): String
+  + getUserName(): String
+  + setActions(String): void
+  + setUserName(String): void
+}
+class Register {
+  - bean: ProfileBean
+  - log: Log
+  - authMethod: AuthMethod
+  - activationCode: String
+  - activationStatus: String
+  + DEFAULT_ALLOWED_CHARS: String
+  - servletRequest: HttpServletRequest
+  - DISABLED_RETURN_CODE: String
+  + isWeblogRequired(): boolean
+  + getServletRequest(): HttpServletRequest
+  + getBean(): ProfileBean
+  + getAuthMethod(): String
+  - preserveUsernameAndPassword(String): void
+  + setActivationStatus(String): void
+  + execute(): String
+  + setServletRequest(HttpServletRequest): void
+  + getActivationCode(): String
+  - sendActivationMailIfNeeded(User, boolean): void
+  - checkUsername(): void
+  + isUserRequired(): boolean
+  + save(): String
+  + setActivationCode(String): void
+  - retryActivationCode(UserManager, String): String
+  + activate(): String
+  - checkOpenID(): void
+  + myValidate(): void
+  + setBean(ProfileBean): void
+  + getActivationStatus(): String
+}
+class RollerPermission {
+  - log: Log
+  + getActions(): String
+  + setActions(String): void
+  + hasActions(List<String>): boolean
+  + setActionsAsList(List<String>): void
+  + addActions(ObjectPermission): void
+  + addActions(List<String>): void
+  + removeActions(List<String>): void
+  + getActionsAsList(): List<String>
+  + hasAction(String): boolean
+  + isEmpty(): boolean
+}
+class UIAction {
+  + LIST: String
+  # pageTitle: String
+  # desiredMenu: String
+  + DENIED: String
+  # actionName: String
+  - actionWeblog: Weblog
+  - weblog: String
+  + CANCEL: String
+  - authenticatedUser: User
+  # salt: String
+  + setActionName(String): void
+  + getLocalesList(): List<Locale>
+  + setPageTitle(String): void
+  + getAuthenticatedUser(): User
+  + getCommentDaysList(): List<KeyValueObject>
+  + addMessage(String, String): void
+  + getActionWeblog(): Weblog
+  + getActionName(): String
+  + getMediumDateFormat(): String
+  + getText(String): String
+  + requiredGlobalPermissionActions(): List<String>
+  + getText(String, String, String): String
+  + getText(String, String): String
+  + addError(String, String): void
+  + getIntProp(String): int
+  + getShortDateFormat(): String
+  + getProp(String): String
+  + getMinutesList(): List<Integer>
+  + getHoursList(): List<Integer>
+  + getText(String, String, String[]): String
+  + getAbsoluteSiteURL(): String
+  + getText(String, String, List<?>): String
+  + cleanTextArg(String): String
+  + getSiteURL(): String
+  + getText(String, String[]): String
+  + getWeblog(): String
+  + getDesiredMenu(): String
+  + cancel(): String
+  + setWeblog(String): void
+  + isWeblogRequired(): boolean
+  + isUserIsAdmin(): boolean
+  + getPageTitle(): String
+  + cleanTextKey(String): String
+  + setActionWeblog(Weblog): void
+  + requiredWeblogPermissionActions(): List<String>
+  - cleanExpressions(String): String
+  + errorsExist(): boolean
+  + messagesExist(): boolean
+  + addError(String): void
+  + getText(String, List<?>): String
+  + setDesiredMenu(String): void
+  + setSalt(String): void
+  + getTimeZonesList(): List<String>
+  + myPrepare(): void
+  + addMessage(String): void
+  + setAuthenticatedUser(User): void
+  + getSecondsList(): List<Integer>
+  + getMenu(): Menu
+  - cleanArgs(List<?>): List<?>
+  + isUserRequired(): boolean
+  + addMessage(String, List<?>): void
+  + getSalt(): String
+  + getBooleanProp(String): boolean
+  + setRequest(Map<String, Object>): void
+  + addError(String, List<?>): void
+}
+interface UIActionPreparable << interface >> {
+  + myPrepare(): void
+}
+interface UISecurityEnforced << interface >> {
+  + isWeblogRequired(): boolean
+  + requiredGlobalPermissionActions(): List<String>
+  + requiredWeblogPermissionActions(): List<String>
+  + isUserRequired(): boolean
+}
+class User {
+  - password: String
+  - openIdUrl: String
+  - fullName: String
+  - screenName: String
+  - locale: String
+  - activationCode: String
+  - id: String
+  - serialVersionUID: long
+  - dateCreated: Date
+  - userName: String
+  - enabled: Boolean
+  - emailAddress: String
+  - timeZone: String
+  + getEmailAddress(): String
+  + getTimeZone(): String
+  + setFullName(String): void
+  + getLocale(): String
+  + equals(Object): boolean
+  + setUserName(String): void
+  + getUserName(): String
+  + setEmailAddress(String): void
+  + setTimeZone(String): void
+  + setPassword(String): void
+  + getFullName(): String
+  + setActivationCode(String): void
+  + setId(String): void
+  + resetPassword(String): void
+  + getScreenName(): String
+  + hashCode(): int
+  + hasGlobalPermission(String): boolean
+  + setScreenName(String): void
+  + toString(): String
+  + getEnabled(): Boolean
+  + hasGlobalPermissions(List<String>): boolean
+  + getOpenIdUrl(): String
+  + setDateCreated(Date): void
+  + setLocale(String): void
+  + getPassword(): String
+  + setEnabled(Boolean): void
+  + getId(): String
+  + getActivationCode(): String
+  + setOpenIdUrl(String): void
+  + getDateCreated(): Date
+}
+class UserAdmin {
+  - authMethod: AuthMethod
+  - bean: CreateUserBean
+  + getBean(): CreateUserBean
+  + getAuthMethod(): String
+  + requiredGlobalPermissionActions(): List<String>
+  + setBean(CreateUserBean): void
+  + edit(): String
+  + isWeblogRequired(): boolean
+  + execute(): String
+}
+class UserEdit {
+  - log: Log
+  - user: User
+  - authMethod: AuthMethod
+  - bean: CreateUserBean
+  + save(): String
+  + myPrepare(): void
+  + setBean(CreateUserBean): void
+  + getPermissions(): List<WeblogPermission>
+  + setPageTitle(String): void
+  - myValidate(): void
+  + getBean(): CreateUserBean
+  + isWeblogRequired(): boolean
+  - isAdd(): boolean
+  + isUserEditingSelf(): boolean
+  + firstSave(): String
+  + requiredGlobalPermissionActions(): List<String>
+  + getAuthMethod(): String
+  + execute(): String
+}
+interface UserManager << interface >> {
+  + grantWeblogPermissionPending(Weblog, User, List<String>): void
+  + getWeblogPermissions(User): List<WeblogPermission>
+  + getUserByUserName(String): User
+  + revokeWeblogPermission(Weblog, User, List<String>): void
+  + getWeblogPermissions(Weblog): List<WeblogPermission>
+  + getUserByUserName(String, Boolean): User
+  + getPendingWeblogPermissions(User): List<WeblogPermission>
+  + getWeblogPermission(Weblog, User): WeblogPermission
+  + getUsersByLetter(char, int, int): List<User>
+  + revokeRole(String, User): void
+  + getPendingWeblogPermissions(Weblog): List<WeblogPermission>
+  + grantRole(String, User): void
+  + removeUser(User): void
+  + getUserByOpenIdUrl(String): User
+  + getWeblogPermissionIncludingPending(Weblog, User): WeblogPermission
+  + getUserNameLetterMap(): Map<String, Long>
+  + grantWeblogPermission(Weblog, User, List<String>): void
+  + declineWeblogPermission(Weblog, User): void
+  + addUser(User): void
+  + getWeblogPermissionsIncludingPending(Weblog): List<WeblogPermission>
+  + confirmWeblogPermission(Weblog, User): void
+  + hasRole(String, User): boolean
+  + getUser(String): User
+  + getUserByActivationCode(String): User
+  + getUsers(Boolean, Date, Date, int, int): List<User>
+  + getRoles(User): List<String>
+  + getUserCount(): long
+  + release(): void
+  + saveUser(User): void
+  + getUsersStartingWith(String, Boolean, int, int): List<User>
+  + checkPermission(RollerPermission, User): boolean
+}
+class UserRole {
+  - role: String
+  + serialVersionUID: long
+  - id: String
+  - userName: String
+  + setRole(String): void
+  + getId(): String
+  + setId(String): void
+  + toString(): String
+  + getUserName(): String
+  + hashCode(): int
+  + getRole(): String
+  + setUserName(String): void
+  + equals(Object): boolean
+}
+class Weblog {
+  + serialVersionUID: long
+  - emailAddress: String
+  - active: Boolean
+  - editorTheme: String
+  - defaultAllowComments: Boolean
+  - creator: String
+  - lastModified: Date
+  - MAX_ENTRIES: int
+  - analyticsCode: String
+  - initializedPlugins: Map<String, WeblogEntryPlugin>
+  - bookmarkFolders: List<WeblogBookmarkFolder>
+  - showAllLangs: boolean
+  - weblogCategories: List<WeblogCategory>
+  - editorPage: String
+  - about: String
+  - id: String
+  - bannedwordslist: String
+  - allowComments: Boolean
+  - handle: String
+  - iconPath: String
+  - defaultCommentDays: int
+  - locale: String
+  - defaultPlugins: String
+  - log: Log
+  - entryDisplayCount: int
+  - tagline: String
+  - emailComments: Boolean
+  - visible: Boolean
+  - bloggerCategory: WeblogCategory
+  - dateCreated: Date
+  - mediaFileDirectories: List<MediaFileDirectory>
+  - enableBloggerApi: Boolean
+  - timeZone: String
+  - enableMultiLang: boolean
+  - name: String
+  - moderateComments: Boolean
+  + setEditorPage(String): void
+  + setHandle(String): void
+  + getHandle(): String
+  + getInitializedPlugins(): Map<String, WeblogEntryPlugin>
+  + getDateCreated(): Date
+  + setEntryDisplayCount(int): void
+  + setWeblogCategories(List<WeblogCategory>): void
+  + getRecentWeblogEntriesByTag(String, int): List<WeblogEntry>
+  + getLastModified(): Date
+  + setActive(Boolean): void
+  + setEnableBloggerApi(Boolean): void
+  + hasBookmarkFolder(String): boolean
+  + toString(): String
+  + setAbout(String): void
+  + getEmailAddress(): String
+  + hasMediaFileDirectory(String): boolean
+  + getBloggerCategory(): WeblogCategory
+  + setDefaultPlugins(String): void
+  + setLastModified(Date): void
+  + setShowAllLangs(boolean): void
+  + setEmailComments(Boolean): void
+  + getURL(): String
+  + getMediaFileDirectory(String): MediaFileDirectory
+  + getName(): String
+  + getCommentCount(): long
+  + setLocale(String): void
+  + getBannedwordslist(): String
+  + getActive(): Boolean
+  + getMediaFileDirectories(): List<MediaFileDirectory>
+  + getDefaultCommentDays(): int
+  + hasUserPermissions(User, List<String>): boolean
+  + getTodaysHits(): int
+  + setCreatorUserName(String): void
+  + setMediaFileDirectories(List<MediaFileDirectory>): void
+  + setData(Weblog): void
+  + getPopularTags(int, int): List<TagStat>
+  + getEnableBloggerApi(): Boolean
+  + setIconPath(String): void
+  + hashCode(): int
+  + getLocale(): String
+  + getAbsoluteURL(): String
+  + getTimeZoneInstance(): TimeZone
+  + addBookmarkFolder(WeblogBookmarkFolder): void
+  + setBannedwordslist(String): void
+  + getRecentWeblogEntries(String, int): List<WeblogEntry>
+  + getWeblogEntry(String): WeblogEntry
+  + setEmailAddress(String): void
+  + getEntryDisplayCount(): int
+  + hasCategory(String): boolean
+  + getTheme(): WeblogTheme
+  + addCategory(WeblogCategory): void
+  + setAnalyticsCode(String): void
+  + getWeblogCategories(): List<WeblogCategory>
+  + getAnalyticsCode(): String
+  + hasUserPermission(User, String): boolean
+  + getCreatorUserName(): String
+  + getEntryCount(): long
+  + setBloggerCategory(WeblogCategory): void
+  + getDefaultPlugins(): String
+  + setDateCreated(Date): void
+  + getTimeZone(): String
+  + getCommentModerationRequired(): boolean
+  + setVisible(Boolean): void
+  + getAllowComments(): Boolean
+  + setName(String): void
+  + getBookmarkFolders(): List<WeblogBookmarkFolder>
+  + setDefaultCommentDays(int): void
+  + setDefaultAllowComments(Boolean): void
+  + getId(): String
+  + getIconPath(): String
+  + getWeblogCategory(String): WeblogCategory
+  + getVisible(): Boolean
+  + getAbout(): String
+  + setEditorTheme(String): void
+  + getRecentComments(int): List<WeblogEntryComment>
+  + setCommentModerationRequired(boolean): void
+  + isShowAllLangs(): boolean
+  + getEmailComments(): Boolean
+  + getDefaultAllowComments(): Boolean
+  + setTagline(String): void
+  + setId(String): void
+  + equals(Object): boolean
+  + getCreator(): User
+  + getEditorTheme(): String
+  + getTagline(): String
+  + setAllowComments(Boolean): void
+  + setEnableMultiLang(boolean): void
+  + getBookmarkFolder(String): WeblogBookmarkFolder
+  + getEditorPage(): String
+  + getModerateComments(): Boolean
+  + isEnableMultiLang(): boolean
+  + setModerateComments(Boolean): void
+  + setBookmarkFolders(List<WeblogBookmarkFolder>): void
+  + getLocaleInstance(): Locale
+  + setTimeZone(String): void
+}
+class WeblogPermission {
+  + POST: String
+  + EDIT_DRAFT: String
+  + ALL_ACTIONS: List<String>
+  + ADMIN: String
+  + hashCode(): int
+  + toString(): String
+  + getWeblog(): Weblog
+  + implies(Permission): boolean
+  + equals(Object): boolean
+  + getUser(): User
+}
+
+CreateUserBean      -[#595959,dashed]->  GlobalPermission   : "«create»"
+GlobalPermission    -[#000082,plain]-^  RollerPermission   
+JPAUserManagerImpl  -[#595959,dashed]->  GlobalPermission   : "«create»"
+JPAUserManagerImpl  -[#008200,dashed]-^  UserManager        
+JPAUserManagerImpl  -[#595959,dashed]->  UserRole           : "«create»"
+JPAUserManagerImpl  -[#595959,dashed]->  WeblogPermission   : "«create»"
+MemberResign        -[#000082,plain]-^  UIAction           
+Members             -[#000082,plain]-^  UIAction           
+MembersInvite       -[#000082,plain]-^  UIAction           
+ObjectPermission    -[#000082,plain]-^  RollerPermission   
+Register            -[#000082,plain]-^  UIAction           
+Register            -[#595959,dashed]->  User               : "«create»"
+UIAction            -[#595959,dashed]->  GlobalPermission   : "«create»"
+UIAction            -[#008200,dashed]-^  UIActionPreparable 
+UIAction            -[#008200,dashed]-^  UISecurityEnforced 
+UIAction           "1" *-[#595959,plain]-> "authenticatedUser\n1" User               
+UIAction           "1" *-[#595959,plain]-> "actionWeblog\n1" Weblog             
+User                -[#595959,dashed]->  GlobalPermission   : "«create»"
+UserAdmin          "1" *-[#595959,plain]-> "bean\n1" CreateUserBean     
+UserAdmin           -[#595959,dashed]->  CreateUserBean     : "«create»"
+UserAdmin           -[#000082,plain]-^  UIAction           
+UserEdit            -[#595959,dashed]->  CreateUserBean     : "«create»"
+UserEdit           "1" *-[#595959,plain]-> "bean\n1" CreateUserBean     
+UserEdit            -[#595959,dashed]->  GlobalPermission   : "«create»"
+UserEdit            -[#000082,plain]-^  UIAction           
+UserEdit           "1" *-[#595959,plain]-> "user\n1" User               
+UserEdit            -[#595959,dashed]->  User               : "«create»"
+Weblog              -[#595959,dashed]->  WeblogPermission   : "«create»"
+WeblogPermission    -[#000082,plain]-^  ObjectPermission   
+@enduml

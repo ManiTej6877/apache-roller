@@ -1,0 +1,198 @@
+@startuml Search_and_Indexing_Subsystem
+
+top to bottom direction
+skinparam linetype ortho
+
+' Interface
+interface IndexManager {
+    +initialize(): void
+    +shutdown(): void
+    +release(): void
+    +isInconsistentAtStartup(): boolean
+    +addEntryIndexOperation(entry: WeblogEntry): void
+    +addEntryReIndexOperation(entry: WeblogEntry): void
+    +removeEntryIndexOperation(entry: WeblogEntry): void
+    +rebuildWeblogIndex(): void
+    +rebuildWeblogIndex(weblog: Weblog): void
+    +removeWeblogIndex(weblog: Weblog): void
+    +search(term: String, weblogHandle: String, category: String, locale: String, pageNum: int, entryCount: int, urlStrategy: URLStrategy): SearchResultList
+}
+
+' Main Implementation
+class LuceneIndexManager {
+    -reader: IndexReader
+    -roller: Weblogger
+    -searchEnabled: boolean
+    -indexDir: String
+    -indexConsistencyMarker: File
+    -inconsistentAtStartup: boolean
+    -rwl: ReadWriteLock
+    +initialize(): void
+    +shutdown(): void
+    +search(...): SearchResultList
+    +rebuildWeblogIndex(): void
+    +rebuildWeblogIndex(weblog: Weblog): void
+    +removeWeblogIndex(weblog: Weblog): void
+    +addEntryIndexOperation(entry: WeblogEntry): void
+    +addEntryReIndexOperation(entry: WeblogEntry): void
+    +removeEntryIndexOperation(entry: WeblogEntry): void
+    +getIndexDirectory(): Directory
+    +getReadWriteLock(): ReadWriteLock
+    +resetSharedReader(): void
+    +{static}getAnalyzer(): Analyzer
+    -scheduleIndexOperation(op: IndexOperation): void
+    -executeIndexOperationNow(op: IndexOperation): void
+    -{static}convertHitsToEntryList(...): SearchResultList
+}
+
+' Abstract Base Classes
+abstract class IndexOperation {
+    #manager: LuceneIndexManager
+    -writer: IndexWriter
+    +IndexOperation(manager: LuceneIndexManager)
+    +run(): void
+    #{abstract}doRun(): void
+    #getDocument(data: WeblogEntry): Document
+    #beginWriting(): IndexWriter
+    #endWriting(): void
+}
+
+abstract class ReadFromIndexOperation {
+    +ReadFromIndexOperation(mgr: LuceneIndexManager)
+    +run(): void
+}
+
+abstract class WriteToIndexOperation {
+    +WriteToIndexOperation(mgr: LuceneIndexManager)
+    +run(): void
+}
+
+' Concrete Operations - Read
+class SearchOperation {
+    -term: String
+    -weblogHandle: String
+    -category: String
+    -locale: String
+    -searchresults: TopFieldDocs
+    -parseError: String
+    +SearchOperation(mgr: IndexManager)
+    +doRun(): void
+    +setTerm(term: String): void
+    +setWeblogHandle(handle: String): void
+    +setCategory(category: String): void
+    +setLocale(locale: String): void
+    +getResults(): TopFieldDocs
+    +getResultsCount(): int
+}
+
+' Concrete Operations - Write
+class AddEntryOperation {
+    -data: WeblogEntry
+    -roller: Weblogger
+    +AddEntryOperation(roller: Weblogger, mgr: LuceneIndexManager, data: WeblogEntry)
+    +doRun(): void
+}
+
+class ReIndexEntryOperation {
+    -data: WeblogEntry
+    -roller: Weblogger
+    +ReIndexEntryOperation(roller: Weblogger, mgr: LuceneIndexManager, data: WeblogEntry)
+    +doRun(): void
+}
+
+class RemoveEntryOperation {
+    -data: WeblogEntry
+    -roller: Weblogger
+    +RemoveEntryOperation(roller: Weblogger, mgr: LuceneIndexManager, data: WeblogEntry)
+    +doRun(): void
+}
+
+class RebuildWebsiteIndexOperation {
+    -website: Weblog
+    -roller: Weblogger
+    +RebuildWebsiteIndexOperation(roller: Weblogger, mgr: LuceneIndexManager, website: Weblog)
+    +doRun(): void
+}
+
+class RemoveWebsiteIndexOperation {
+    -website: Weblog
+    -roller: Weblogger
+    +RemoveWebsiteIndexOperation(roller: Weblogger, mgr: LuceneIndexManager, website: Weblog)
+    +doRun(): void
+}
+
+' Utility Classes
+class FieldConstants {
+    +{static}ID: String
+    +{static}USERNAME: String
+    +{static}TITLE: String
+    +{static}CONTENT: String
+    +{static}CATEGORY: String
+    +{static}PUBLISHED: String
+    +{static}UPDATED: String
+    +{static}WEBSITE_HANDLE: String
+    +{static}LOCALE: String
+    +{static}C_CONTENT: String
+    +{static}C_EMAIL: String
+    +{static}C_NAME: String
+}
+
+class IndexUtil {
+    +{static}getTerm(field: String, input: String): Term
+}
+
+' Data Transfer Objects
+class SearchResultList {
+    -limit: int
+    -offset: int
+    -categories: Set<String>
+    -results: List<WeblogEntryWrapper>
+    +SearchResultList(results: List<WeblogEntryWrapper>, categories: Set<String>, limit: int, offset: int)
+    +getLimit(): int
+    +getOffset(): int
+    +getResults(): List<WeblogEntryWrapper>
+    +getCategories(): Set<String>
+}
+
+' External Dependencies (simplified)
+class Weblogger <<external>>
+class WeblogEntry <<external>>
+class Weblog <<external>>
+class URLStrategy <<external>>
+class WeblogEntryWrapper <<external>>
+
+' Relationships - Implementation
+LuceneIndexManager ..|> IndexManager : implements
+IndexOperation ..|> Runnable : implements
+
+' Relationships - Inheritance
+ReadFromIndexOperation --|> IndexOperation : extends
+WriteToIndexOperation --|> IndexOperation : extends
+SearchOperation --|> ReadFromIndexOperation : extends
+AddEntryOperation --|> WriteToIndexOperation : extends
+ReIndexEntryOperation --|> WriteToIndexOperation : extends
+RemoveEntryOperation --|> WriteToIndexOperation : extends
+RebuildWebsiteIndexOperation --|> WriteToIndexOperation : extends
+RemoveWebsiteIndexOperation --|> WriteToIndexOperation : extends
+
+' Relationships - Composition/Association
+LuceneIndexManager "1" *-- "1" ReadWriteLock : manages
+LuceneIndexManager "1" o-- "0..*" IndexOperation : creates
+IndexOperation "1" --> "1" LuceneIndexManager : uses
+IndexOperation ..> FieldConstants : uses
+IndexOperation ..> IndexUtil : uses
+LuceneIndexManager ..> SearchResultList : returns
+SearchResultList "1" *-- "0..*" WeblogEntryWrapper : contains
+
+' External Dependencies
+LuceneIndexManager --> Weblogger : uses
+IndexOperation --> WeblogEntry : indexes
+SearchOperation --> Weblog : filters by
+LuceneIndexManager ..> URLStrategy : uses
+AddEntryOperation --> WeblogEntry : indexes
+ReIndexEntryOperation --> WeblogEntry : updates
+RemoveEntryOperation --> WeblogEntry : removes
+RebuildWebsiteIndexOperation --> Weblog : rebuilds for
+RemoveWebsiteIndexOperation --> Weblog : removes
+
+@enduml

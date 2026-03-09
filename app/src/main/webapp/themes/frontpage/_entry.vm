@@ -1,0 +1,31 @@
+<div class="entry">
+    <a class="entryTitle" href="$utils.escapeHTML($entry.permalink)">
+        $utils.truncateNicely($utils.removeHTML($entry.title), 50, 50, "...")
+    </a><br /> 
+    <p class="entryDetails">
+        <a href="$utils.escapeHTML($entry.website.URL)">$entry.website.name</a>
+        #if($entry.tags.size() > 0) $entry.getTagsAsString() |#end
+        #if($entry.category.name)$entry.category.name |#end
+        #if($entry.pubTime) $utils.formatDate($entry.pubTime, $text.get("macro.weblog.date.toStringFormat")) |#end
+        #if($entry.creator.screenName) By $entry.creator.screenName #end
+        #set($toggleTarget = $utils.encode($entry.permalink))
+        #if($utils.isUserAuthenticated())
+            | <a href="$url.action('toggleStar','/roller-ui')?entryId=$entry.id&target=$toggleTarget">
+                #if($utils.isWeblogEntryStarred($entry))Unstar entry#{else}Star entry#end
+              </a>
+            | <a href="$url.action('toggleStar','/roller-ui')?weblogId=$entry.website.id&target=$toggleTarget">
+                #if($utils.isWeblogStarred($entry.website))Unstar weblog#{else}Star weblog#end
+              </a>
+        #else
+            | <a href="$url.login">Login to star</a>
+        #end
+        <br/> 
+    </p>
+    <p class="entryDescription">                    
+        #if($entry.displayContent)
+             $utils.truncateNicely($utils.removeHTML($entry.displayContent), 240, 260, "...")
+        #else ## planet entries don't have displayContent
+             $utils.truncateNicely($utils.removeHTML($entry.text), 240, 260, "...")
+        #end
+    </p>
+</div>

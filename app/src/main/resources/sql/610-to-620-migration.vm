@@ -1,0 +1,60 @@
+#**
+ 610-to-620-migration.vm: Velocity template that generates vendor-specific database scripts
+
+ DON'T RUN THIS, IT'S NOT A DATABASE CREATION SCRIPT!!!
+ **#
+
+-- Bug reports
+create table roller_bug_report (
+    id              varchar(48) not null primary key,
+    reported_by_id  varchar(48) not null,
+    title           varchar(255) not null,
+    description     $db.TEXT_SQL_TYPE not null,
+    category        varchar(64),
+    status          varchar(64) not null,
+    severity        varchar(32),
+    page_url        varchar(500),
+    date_created    $db.TIMESTAMP_SQL_TYPE not null,
+    date_updated    $db.TIMESTAMP_SQL_TYPE,
+    admin_notes     $db.TEXT_SQL_TYPE
+);
+create index rbr_reporter_idx on roller_bug_report(reported_by_id);
+create index rbr_status_idx on roller_bug_report(status);
+create index rbr_created_idx on roller_bug_report(date_created);
+alter table roller_bug_report add constraint rbr_reporter_fk
+    foreign key ( reported_by_id ) references roller_user( id ) $!db.ADDL_FK_PARAMS ;
+
+create table roller_bug_report_tags (
+    bug_report_id   varchar(48) not null,
+    tag             varchar(255) not null
+);
+create index rbrt_bug_idx on roller_bug_report_tags(bug_report_id);
+create index rbrt_tag_idx on roller_bug_report_tags(tag$!db.INDEXSIZE);
+alter table roller_bug_report_tags add constraint rbrt_bug_fk
+    foreign key ( bug_report_id ) references roller_bug_report( id ) $!db.ADDL_FK_PARAMS ;
+
+-- Admin bug notification preferences
+create table roller_admin_profile (
+    id              varchar(48) not null primary key,
+    admin_user_id   varchar(48) not null,
+    slack_handle    varchar(255)
+);
+create index rap_admin_idx on roller_admin_profile(admin_user_id);
+alter table roller_admin_profile add constraint rap_user_fk
+    foreign key ( admin_user_id ) references roller_user( id ) $!db.ADDL_FK_PARAMS ;
+
+create table roller_admin_tags (
+    admin_profile_id  varchar(48) not null,
+    tag               varchar(255) not null
+);
+create index rat_profile_idx on roller_admin_tags(admin_profile_id);
+alter table roller_admin_tags add constraint rat_profile_fk
+    foreign key ( admin_profile_id ) references roller_admin_profile( id ) $!db.ADDL_FK_PARAMS ;
+
+create table roller_admin_notification_channels (
+    admin_profile_id  varchar(48) not null,
+    channel           varchar(64) not null
+);
+create index ranc_profile_idx on roller_admin_notification_channels(admin_profile_id);
+alter table roller_admin_notification_channels add constraint ranc_profile_fk
+    foreign key ( admin_profile_id ) references roller_admin_profile( id ) $!db.ADDL_FK_PARAMS ;

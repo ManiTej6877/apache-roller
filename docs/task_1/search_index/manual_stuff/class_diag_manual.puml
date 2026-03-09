@@ -1,0 +1,195 @@
+@startuml
+
+/'!theme plain'/
+top to bottom direction
+skinparam linetype ortho
+
+class AddEntryOperation {
+  - logger: Log
+  - roller: Weblogger
+  - data: WeblogEntry
+  + doRun(): void
+}
+class FieldConstants <<final>> {
+  + LOCALE: String
+  + ID: String
+  + TITLE: String
+  + CATEGORY: String
+  + CONSTANT: String
+  + WEBSITE_HANDLE: String
+  + CONTENT_STORED: String
+  + CONSTANT_V: String
+  + C_CONTENT: String
+  + UPDATED: String
+  + USERNAME: String
+  + ANCHOR: String
+  + CONTENT: String
+  + PUBLISHED: String
+  + C_EMAIL: String
+  + C_NAME: String
+}
+interface IndexManager {
+  + initialize(): void
+  + shutdown(): void
+  + isInconsistentAtStartup(): boolean
+  + addEntryReIndexOperation(WeblogEntry): void
+  + rebuildWeblogIndex(): void
+  + removeEntryIndexOperation(WeblogEntry): void
+  + rebuildWeblogIndex(Weblog): void
+  + addEntryIndexOperation(WeblogEntry): void
+  + search(String, String, String, String, int, int, URLStrategy): SearchResultList
+  + removeWeblogIndex(Weblog): void
+  + release(): void
+}
+abstract class IndexOperation {
+  - logger: Log
+  - writer: IndexWriter
+  # manager: LuceneIndexManager
+  # endWriting(): void
+  # doRun(): void
+  # beginWriting(): IndexWriter
+  # getDocument(WeblogEntry): Document
+  + run(): void
+}
+class IndexUtil <<final>> {
+  + getTerm(String, String): Term
+}
+class LuceneIndexManager {
+  - inconsistentAtStartup: boolean
+  - indexDir: String
+  - indexConsistencyMarker: File
+  - roller: Weblogger
+  - logger: Log
+  - searchEnabled: boolean
+  - reader: IndexReader
+  - rwl: ReadWriteLock
+  + getAnalyzer(): Analyzer
+  + removeEntryIndexOperation(WeblogEntry): void
+  - deleteIndex(): void
+  + rebuildWeblogIndex(Weblog): void
+  + release(): void
+  - createIndex(Directory): void
+  - indexExists(): boolean
+  + getIndexDirectory(): Directory
+  + removeWeblogIndex(Weblog): void
+  - instantiateAnalyzer(): Analyzer
+  + getReadWriteLock(): ReadWriteLock
+  + search(String, String, String, String, int, int, URLStrategy): SearchResultList
+  + addEntryReIndexOperation(WeblogEntry): void
+  + resetSharedReader(): void
+  ~ convertHitsToEntryList(ScoreDoc[], SearchOperation, int, int, String, boolean, URLStrategy): SearchResultList
+  + shutdown(): void
+  + getSharedIndexReader(): IndexReader
+  + initialize(): void
+  - scheduleIndexOperation(IndexOperation): void
+  + rebuildWeblogIndex(): void
+  + isInconsistentAtStartup(): boolean
+  + addEntryIndexOperation(WeblogEntry): void
+  - executeIndexOperationNow(IndexOperation): void
+  - instantiateDefaultAnalyzer(): Analyzer
+}
+class ReIndexEntryOperation {
+  - data: WeblogEntry
+  - roller: Weblogger
+  - logger: Log
+  + doRun(): void
+}
+abstract class ReadFromIndexOperation {
+  - logger: Log
+  + run(): void
+}
+class RebuildWebsiteIndexOperation {
+  - website: Weblog
+  - roller: Weblogger
+  - logger: Log
+  + doRun(): void
+}
+class RemoveEntryOperation {
+  - data: WeblogEntry
+  - logger: Log
+  - roller: Weblogger
+  + doRun(): void
+}
+class RemoveWebsiteIndexOperation {
+  - website: Weblog
+  - roller: Weblogger
+  - logger: Log
+  + doRun(): void
+}
+class SearchOperation {
+  - searchresults: TopFieldDocs
+  - searcher: IndexSearcher
+  - weblogHandle: String
+  - category: String
+  - term: String
+  - parseError: String
+  - SORTER: Sort
+  - logger: Log
+  - locale: String
+  - SEARCH_FIELDS: String[]
+  + setWeblogHandle(String): void
+  + setSearcher(IndexSearcher): void
+  + getResults(): TopFieldDocs
+  + getSearcher(): IndexSearcher
+  + setLocale(String): void
+  + getParseError(): String
+  + doRun(): void
+  + setCategory(String): void
+  + setTerm(String): void
+  + getResultsCount(): int
+}
+class SearchResultList {
+  ~ limit: int
+  ~ offset: int
+  ~ categories: Set<String>
+  ~ results: List<WeblogEntryWrapper>
+  + getResults(): List<WeblogEntryWrapper>
+  + getCategories(): Set<String>
+  + getLimit(): int
+  + getOffset(): int
+}
+/'class SearchResultMap {'/
+/'  ~ limit: int'/
+/'  ~ results: Map<Date, Set<WeblogEntryWrapper>>'/
+/'  ~ offset: int'/
+/'  ~ categories: Set<String>'/
+/'  + getOffset(): int'/
+/'  + getLimit(): int'/
+/'  + getResults(): Map<Date, Set<WeblogEntryWrapper>>'/
+/'  + getCategories(): Set<String>'/
+/'}'/
+abstract class WriteToIndexOperation {
+  - logger: Log
+  + run(): void
+}
+
+AddEntryOperation             -up-|>  WriteToIndexOperation        
+IndexOperation               "1" *--> "manager\n1" LuceneIndexManager           
+LuceneIndexManager            <..   AddEntryOperation            
+LuceneIndexManager            ..|>  IndexManager                 
+LuceneIndexManager            <..   ReIndexEntryOperation        
+LuceneIndexManager            <..   RebuildWebsiteIndexOperation 
+LuceneIndexManager            <..   RemoveEntryOperation         
+LuceneIndexManager            <..   RemoveWebsiteIndexOperation  
+LuceneIndexManager            <..   SearchOperation              
+LuceneIndexManager            <..   SearchResultList             
+ReIndexEntryOperation         -up-|>  WriteToIndexOperation        
+ReadFromIndexOperation        -up-|>  IndexOperation               
+RebuildWebsiteIndexOperation  -up-|>  WriteToIndexOperation        
+RemoveEntryOperation          -up-|>  WriteToIndexOperation        
+RemoveWebsiteIndexOperation   -up-|>  WriteToIndexOperation        
+SearchOperation               -up-|>  ReadFromIndexOperation       
+WriteToIndexOperation         -up-|>  IndexOperation               
+FieldConstants                ..>   IndexOperation
+FieldConstants                ..>   LuceneIndexManager
+FieldConstants                ..>   ReIndexEntryOperation
+FieldConstants                ..>   RebuildWebsiteIndexOperation
+FieldConstants                ..>   RemoveEntryOperation
+FieldConstants                ..>   RemoveWebsiteIndexOperation
+FieldConstants                ..>   SearchOperation
+
+RebuildWebsiteIndexOperation  <..   IndexUtil
+RemoveWebsiteIndexOperation   <..   IndexUtil
+SearchOperation               <..   IndexUtil
+
+@enduml

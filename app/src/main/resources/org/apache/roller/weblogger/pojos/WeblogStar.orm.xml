@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings version="2.0" xmlns="http://java.sun.com/xml/ns/persistence/orm"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_2_0.xsd">
+    <package>org.apache.roller.weblogger.pojos</package>
+    <entity metadata-complete="true" name="WeblogStar"
+            class="org.apache.roller.weblogger.pojos.WeblogStar" access="PROPERTY">
+        <table name="roller_weblogstar"/>
+        <named-query name="WeblogStar.getByUser">
+            <query>SELECT s FROM WeblogStar s WHERE s.user = ?1 ORDER BY s.starTime DESC</query>
+        </named-query>
+        <named-query name="WeblogStar.getByUser&amp;Weblog">
+            <query>SELECT s FROM WeblogStar s WHERE s.user = ?1 AND s.weblog = ?2</query>
+        </named-query>
+        <named-query name="WeblogStar.getTrendingWeblogs">
+            <query>SELECT COUNT(s), s.weblog.id, s.weblog.handle, s.weblog.name FROM WeblogStar s WHERE s.weblog.visible = TRUE AND s.weblog.active = TRUE GROUP BY s.weblog.id, s.weblog.handle, s.weblog.name ORDER BY COUNT(s) DESC</query>
+        </named-query>
+        <attributes>
+            <id name="id">
+                <column name="id"/>
+            </id>
+            <basic name="starTime">
+                <column name="startime" insertable="true" updatable="true" unique="false"/>
+            </basic>
+            <many-to-one name="user" target-entity="org.apache.roller.weblogger.pojos.User">
+                <join-column name="userid" insertable="true" updatable="true" nullable="false"/>
+            </many-to-one>
+            <many-to-one name="weblog" target-entity="org.apache.roller.weblogger.pojos.Weblog">
+                <join-column name="websiteid" insertable="true" updatable="true" nullable="false"/>
+            </many-to-one>
+        </attributes>
+    </entity>
+</entity-mappings>

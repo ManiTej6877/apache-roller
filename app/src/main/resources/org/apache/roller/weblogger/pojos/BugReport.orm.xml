@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings version="2.0" xmlns="http://java.sun.com/xml/ns/persistence/orm"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_2_0.xsd">
+    <package>org.apache.roller.weblogger.pojos</package>
+    
+    <entity metadata-complete="true" name="BugReport" class="org.apache.roller.weblogger.pojos.BugReport"
+            access="PROPERTY">
+        <table name="roller_bug_report"/>
+        <attributes>
+            <id name="id">
+                <column name="id"/>
+            </id>
+            <basic name="title">
+                <column name="title" nullable="false"/>
+            </basic>
+            <basic name="description">
+                <column name="description" nullable="false" length="4000"/>
+            </basic>
+            <basic name="category">
+                <column name="category"/>
+            </basic>
+            <basic name="status">
+                <column name="status" nullable="false"/>
+            </basic>
+            <basic name="severity">
+                <column name="severity"/>
+            </basic>
+            <basic name="pageUrl">
+                <column name="page_url" length="500"/>
+            </basic>
+            <basic name="dateCreated">
+                <column name="date_created" nullable="false"/>
+            </basic>
+            <basic name="dateUpdated">
+                <column name="date_updated"/>
+            </basic>
+            <basic name="adminNotes">
+                <column name="admin_notes" length="2000"/>
+            </basic>
+            <many-to-one name="reportedBy">
+                <join-column name="reported_by_id" nullable="false"/>
+            </many-to-one>
+            <element-collection name="tags" fetch="EAGER">
+                <collection-table name="roller_bug_report_tags">
+                    <join-column name="bug_report_id"/>
+                </collection-table>
+                <column name="tag" nullable="false"/>
+            </element-collection>
+        </attributes>
+    </entity>
+    
+    <entity metadata-complete="true" name="AdminProfile" class="org.apache.roller.weblogger.pojos.AdminProfile"
+            access="PROPERTY">
+        <table name="roller_admin_profile"/>
+        <attributes>
+            <id name="id">
+                <column name="id"/>
+            </id>
+            <basic name="slackHandle">
+                <column name="slack_handle" length="255"/>
+            </basic>
+            <one-to-one name="adminUser">
+                <join-column name="admin_user_id" nullable="false"/>
+            </one-to-one>
+            <element-collection name="tags" fetch="EAGER">
+                <collection-table name="roller_admin_tags">
+                    <join-column name="admin_profile_id"/>
+                </collection-table>
+                <column name="tag" nullable="false"/>
+            </element-collection>
+            <element-collection name="preferredChannels" fetch="EAGER">
+                <collection-table name="roller_admin_notification_channels">
+                    <join-column name="admin_profile_id"/>
+                </collection-table>
+                <column name="channel" nullable="false"/>
+            </element-collection>
+        </attributes>
+    </entity>
+</entity-mappings>
